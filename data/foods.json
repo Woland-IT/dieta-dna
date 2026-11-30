@@ -1,18 +1,146 @@
 [
-  {"id":1,"cat":"warzywa","name":"Warzywa liściaste","examples":["sałata masłowa","sałata lodowa","rukola","szpinak","jarmuż","roszponka","cykoria","rukiew wodna","szczaw","botwinka","młoda kapusta"],"note":"Podstawa sałatek. Niskokaloryczne, dużo błonnika.","level":"green","levelText":"Bezpieczne"},
-  {"id":2,"cat":"warzywa","name":"Warzywa korzeniowe","examples":["marchew","marchewka baby","buraki","seler naciowy","seler korzeniowy","rzodkiewka","pasternak","pietruszka korzeń","brukiew","rzepa"],"note":"Dobre gotowane, pieczone lub na surowo.","level":"green","levelText":"Bezpieczne"},
-  {"id":3,"cat":"warzywa","name":"Warzywa owocowe","examples":["pomidor","pomidorki koktajlowe","ogórek","ogórek gruntowy","papryka czerwona","papryka żółta","papryka zielona","cukinia","bakłażan","dynia","kabaczek","patison"],"note":"Świetne na surowo, grillowane i pieczone.","level":"green","levelText":"Bezpieczne"},
-  {"id":4,"cat":"warzywa","name":"Warzywa kapustne","examples":["brokuły","kalafior","kapusta biała","kapusta czerwona","kapusta pekińska","brukselka","kalarepa","brokuł rzymski"],"note":"Bogate w witaminy.","level":"green","levelText":"Bezpieczne"},
-  {"id":5,"cat":"warzywa","name":"Inne warzywa","examples":["cebula","cebula czerwona","szalotka","czosnek","szparagi","ziemniaki","bataty","por","kukurydza","groszek zielony","fasolka szparagowa","karczochy","oliwki"],"note":"Podstawa diety. Cel: 500–600 g warzyw dziennie.","level":"green","levelText":"Bezpieczne"},
-  {"id":6,"cat":"owoce","name":"Owoce jagodowe","examples":["truskawki","maliny","borówki","jagody","wiśnie","czereśnie","porzeczki","agrest","jeżyny","aronia"],"note":"Wiśnie i czereśnie szczególnie polecane przy dnie.","level":"green","levelText":"Bardzo polecane"},
-  {"id":7,"cat":"owoce","name":"Owoce inne","examples":["jabłka","gruszki","kiwi","banan","pomarańcze","mandarynki","grejpfrut","ananas","śliwki","brzoskwinie","morele","nektarynki","winogrona","melon","arbuz","mango","granat"],"note":"Świeże lub mrożone.","level":"green","levelText":"Bezpieczne"},
-  {"id":8,"cat":"nabial","name":"Nabiał niskotłuszczowy","examples":["jogurt naturalny","jogurt grecki light","kefir","maślanka","twaróg chudy","twaróg półtłusty","serek wiejski","serek homogenizowany","mleko 0,5%","mleko 1,5%","mleko 2%","mozzarella light","ser feta light"],"note":"Obniża kwas moczowy. Najlepsze źródło białka.","level":"green","levelText":"Bardzo polecane"},
-  {"id":9,"cat":"jaja","name":"Jaja","examples":["jaja kurze gotowane","jaja na miękko","jaja na twardo","omlet","jajecznica","jaja sadzone","jaja przepiórcze"],"note":"Bez ograniczeń. Doskonałe białko bez puryn.","level":"green","levelText":"Bez limitu"},
-  {"id":10,"cat":"zboza","name":"Zboża pełnoziarniste","examples":["płatki owsiane","płatki owsiane górskie","kasza gryczana","kasza jaglana","kasza jęczmienna","kasza pęczak","ryż brązowy","ryż basmati","makaron razowy","makaron pełnoziarnisty","pieczywo razowe","pieczywo graham","pieczywo żytnie","chleb na zakwasie","komosa ryżowa","amarantus"],"note":"Podstawa posiłków. Wybieraj pełnoziarniste.","level":"green","levelText":"Bezpieczne"},
-  {"id":11,"cat":"straczki","name":"Strączki i tofu","examples":["ciecierzyca","soczewica czerwona","soczewica zielona","soczewica brązowa","fasola biała","fasola czerwona","fasola czarna","tofu naturalne","tofu wędzone","tempeh","hummus","edamame"],"note":"Umiarkowane porcje (~100 g). Dobre roślinne białko.","level":"orange","levelText":"Umiarkowanie"},
-  {"id":12,"cat":"orzechy","name":"Orzechy i pestki","examples":["migdały","orzechy włoskie","orzechy laskowe","orzechy nerkowca","orzechy pekan","pestki dyni","pestki słonecznika","siemię lniane","nasiona chia","sezam","tahini"],"note":"Garść dziennie. Zdrowe tłuszcze.","level":"green","levelText":"Bezpieczne"},
-  {"id":13,"cat":"tluszcze","name":"Tłuszcze roślinne","examples":["oliwa z oliwek","olej rzepakowy","olej lniany","awokado","masło orzechowe (bez cukru)"],"note":"Dodawaj na zimno.","level":"green","levelText":"Bezpieczne"},
-  {"id":14,"cat":"mieso","name":"Mięso i ryby","examples":["pierś z kurczaka","pierś z indyka","dorsz","sandacz","mintaj","flądra","pstrąg","łosoś (okazjonalnie)","tuńczyk w sosie własnym"],"note":"Max 100-150 g, 3-4x w tygodniu. Bez skóry, gotowane lub pieczone.","level":"orange","levelText":"Ograniczać"},
-  {"id":15,"cat":"napoje","name":"Napoje","examples":["woda","woda mineralna","kawa","herbata zielona","herbata ziołowa","herbata owocowa","napar z wiśni"],"note":"Woda jest najważniejsza. 2,5-3 l dziennie.","level":"green","levelText":"Priorytet"},
-  {"id":16,"cat":"unikac","name":"Unikać całkowicie","examples":["podroby","wątroba","nerki","serca","wywary mięsne","sardynki","śledzie","anchois","szproty","makrela","owoce morza","krewetki","małże","piwo","alkohol","wino","słodzone napoje","cola","drożdże","ekstrakt drożdżowy"],"note":"Najwięcej puryn lub inne mechanizmy podnoszące kwas moczowy.","level":"red","levelText":"Unikać"}
+  {
+    "id": 1,
+    "cat": "warzywa",
+    "name": "Warzywa liściaste",
+    "examples": ["sałata masłowa", "sałata lodowa", "sałata rzymska", "rukola", "szpinak", "jarmuż", "roszponka", "cykoria", "rukiew wodna", "szczaw", "botwinka", "młoda kapusta", "endywia", "radicchio", "sałata lodowa"],
+    "note": "Podstawa sałatek. Niskokaloryczne, dużo błonnika.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 2,
+    "cat": "warzywa",
+    "name": "Warzywa korzeniowe",
+    "examples": ["marchew", "marchewka baby", "buraki", "seler naciowy", "seler korzeniowy", "rzodkiewka", "pasternak", "pietruszka (korzeń)", "brukiew", "rzepa", "topinambur", "burak ćwikłowy"],
+    "note": "Dobre gotowane, pieczone lub na surowo.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 3,
+    "cat": "warzywa",
+    "name": "Warzywa owocowe",
+    "examples": ["pomidor", "pomidorki koktajlowe", "pomidor malinowy", "ogórek", "ogórek gruntowy", "ogórek szklarniowy", "papryka czerwona", "papryka żółta", "papryka zielona", "papryka pomarańczowa", "cukinia", "bakłażan", "dynia", "dynia hokkaido", "kabaczek", "patison", "cukinia żółta"],
+    "note": "Świetne na surowo, grillowane i pieczone.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 4,
+    "cat": "warzywa",
+    "name": "Warzywa kapustne",
+    "examples": ["brokuły", "kalafior", "kapusta biała", "kapusta czerwona", "kapusta pekińska", "kapusta włoska", "brukselka", "kalarepa", "brokuł rzymski", "kapusta kiszona (umiarkowanie)"],
+    "note": "Bogate w witaminy.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 5,
+    "cat": "warzywa",
+    "name": "Inne warzywa",
+    "examples": ["cebula", "cebula czerwona", "szalotka", "czosnek", "szparagi", "ziemniaki", "bataty", "por", "kukurydza", "groszek zielony", "fasolka szparagowa", "karczochy", "oliwki", "rabarbar", "szczypiorek", "koperek", "natka pietruszki", "bazylia", "mięta"],
+    "note": "Podstawa diety. Cel: 500–600 g warzyw dziennie.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 6,
+    "cat": "owoce",
+    "name": "Owoce jagodowe",
+    "examples": ["truskawki", "maliny", "borówki", "jagody", "wiśnie", "czereśnie", "porzeczki czerwone", "porzeczki czarne", "agrest", "jeżyny", "aronia", "żurawina"],
+    "note": "Wiśnie i czereśnie szczególnie polecane przy dnie.",
+    "level": "green",
+    "levelText": "Bardzo polecane"
+  },
+  {
+    "id": 7,
+    "cat": "owoce",
+    "name": "Owoce inne",
+    "examples": ["jabłka", "gruszki", "kiwi", "banan", "pomarańcze", "mandarynki", "klementynki", "grejpfrut", "ananas", "śliwki", "brzoskwinie", "morele", "nektarynki", "winogrona", "melon", "arbuz", "mango", "granat", "figi", "daktyle (umiarkowanie)"],
+    "note": "Świeże lub mrożone.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 8,
+    "cat": "nabial",
+    "name": "Nabiał niskotłuszczowy",
+    "examples": ["jogurt naturalny", "jogurt grecki light", "kefir", "maślanka", "twaróg chudy", "twaróg półtłusty", "serek wiejski", "serek homogenizowany naturalny", "mleko 0,5%", "mleko 1,5%", "mleko 2%", "mozzarella light", "ser feta light", "ricotta"],
+    "note": "Obniża kwas moczowy. Najlepsze źródło białka.",
+    "level": "green",
+    "levelText": "Bardzo polecane"
+  },
+  {
+    "id": 9,
+    "cat": "jaja",
+    "name": "Jaja",
+    "examples": ["jaja kurze gotowane", "jaja na miękko", "jaja na twardo", "omlet", "jajecznica", "jaja sadzone", "jaja przepiórcze", "jajka w koszulce"],
+    "note": "Bez ograniczeń. Doskonałe białko bez puryn.",
+    "level": "green",
+    "levelText": "Bez limitu"
+  },
+  {
+    "id": 10,
+    "cat": "zboza",
+    "name": "Zboża pełnoziarniste",
+    "examples": ["płatki owsiane", "płatki owsiane górskie", "kasza gryczana", "kasza jaglana", "kasza jęczmienna", "kasza pęczak", "ryż brązowy", "ryż basmati", "makaron razowy", "makaron pełnoziarnisty", "pieczywo razowe", "pieczywo graham", "pieczywo żytnie", "chleb na zakwasie", "komosa ryżowa", "amarantus", "płatki żytnie"],
+    "note": "Podstawa posiłków. Wybieraj pełnoziarniste.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 11,
+    "cat": "straczki",
+    "name": "Strączki i tofu",
+    "examples": ["ciecierzyca", "soczewica czerwona", "soczewica zielona", "soczewica brązowa", "fasola biała", "fasola czerwona", "fasola czarna", "tofu naturalne", "tofu wędzone", "tempeh", "hummus", "edamame"],
+    "note": "Umiarkowane porcje (~100 g). Dobre roślinne białko.",
+    "level": "orange",
+    "levelText": "Umiarkowanie"
+  },
+  {
+    "id": 12,
+    "cat": "orzechy",
+    "name": "Orzechy i pestki",
+    "examples": ["migdały", "orzechy włoskie", "orzechy laskowe", "orzechy nerkowca", "orzechy pekan", "pestki dyni", "pestki słonecznika", "siemię lniane", "nasiona chia", "sezam", "tahini"],
+    "note": "Garść dziennie. Zdrowe tłuszcze.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 13,
+    "cat": "tluszcze",
+    "name": "Tłuszcze roślinne",
+    "examples": ["oliwa z oliwek", "olej rzepakowy", "olej lniany", "awokado", "masło orzechowe (bez cukru)"],
+    "note": "Dodawaj na zimno.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 14,
+    "cat": "mieso",
+    "name": "Mięso i ryby",
+    "examples": ["pierś z kurczaka", "pierś z indyka", "dorsz", "sandacz", "mintaj", "flądra", "pstrąg", "łosoś (okazjonalnie)", "tuńczyk w sosie własnym"],
+    "note": "Max 100-150 g, 3-4x w tygodniu. Bez skóry, gotowane lub pieczone.",
+    "level": "orange",
+    "levelText": "Ograniczać"
+  },
+  {
+    "id": 15,
+    "cat": "napoje",
+    "name": "Napoje",
+    "examples": ["woda", "woda mineralna", "kawa", "herbata zielona", "herbata ziołowa", "herbata owocowa", "napar z wiśni"],
+    "note": "Woda jest najważniejsza. 2,5-3 l dziennie.",
+    "level": "green",
+    "levelText": "Priorytet"
+  },
+  {
+    "id": 16,
+    "cat": "unikac",
+    "name": "Unikać całkowicie",
+    "examples": ["podroby", "wątroba", "nerki", "serca", "wywary mięsne", "sardynki", "śledzie", "anchois", "szproty", "makrela", "owoce morza", "krewetki", "małże", "piwo", "alkohol", "wino", "słodzone napoje", "cola", "drożdże", "ekstrakt drożdżowy"],
+    "note": "Najwięcej puryn lub inne mechanizmy podnoszące kwas moczowy.",
+    "level": "red",
+    "levelText": "Unikać"
+  }
 ]
