@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Dzień z mięsem",
+    "meals": ["Śniadanie: Owsianka z wiśniami", "II: Jogurt z jabłkiem", "Obiad: Kasza + warzywa + mała pierś z kurczaka", "Podwieczorek: Kefir", "Kolacja: Omlet z warzywami"]
+  },
+  {
+    "title": "Dzień bezmięsny",
+    "meals": ["Śniadanie: Kasza jaglana na mleku", "II: Twaróg z warzywami", "Obiad: Tofu pieczone + warzywa + kasza", "Podwieczorek: Owoce + orzechy", "Kolacja: Sałatka z jajkiem"]
+  },
+  {
+    "title": "Bardzo szybki dzień",
+    "meals": ["Śniadanie: Jogurt z owocami", "II: Kanapki z twarogiem", "Obiad: Jajka + warzywa na parze", "Podwieczorek: Kefir", "Kolacja: Twaróg z rzodkiewką"]
+  },
+  {
+    "title": "Przy napadzie",
+    "meals": ["Śniadanie: Owsianka na mleku + owoce", "II: Jogurt naturalny", "Obiad: Dużo warzyw + kasza (bez mięsa)", "Podwieczorek: Kefir", "Kolacja: Jajka + sałata + dużo wody"]
+  }
+]

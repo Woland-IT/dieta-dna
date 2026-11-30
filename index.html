@@ -2,123 +2,69 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Dieta przy dnie moczanowej – Przewodnik</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dieta przy dnie moczanowej</title>
 <style>
   :root {
-    --bg: #f0f4f8; --card: #ffffff; --primary: #1a5276; --accent: #2471a3;
+    --bg: #f0f4f8; --card: #fff; --primary: #1a5276; --accent: #2471a3;
     --green: #1e8449; --orange: #d35400; --red: #c0392b;
-    --border: #e0e6ed; --text: #2c3e50; --muted: #7f8c8d;
-    --light: #f8fafc; --shadow: 0 4px 14px rgba(0,0,0,0.06);
-    --radius: 16px;
+    --text: #2c3e50; --muted: #7f8c8d; --border: #e0e6ed;
+    --shadow: 0 4px 14px rgba(0,0,0,.06); --radius: 16px;
   }
-  .dark { --bg:#12151a; --card:#1e232b; --primary:#5dade2; --accent:#3498db; --text:#ecf0f1; --muted:#aab7b8; --light:#252a33; --border:#2c333d; --shadow: 0 4px 14px rgba(0,0,0,0.3); }
-  .big-font { font-size: 18px; }
+  .dark { --bg:#12151a; --card:#1e232b; --primary:#5dade2; --accent:#3498db; --text:#ecf0f1; --muted:#aab7b8; --border:#2c333d; }
   * { box-sizing: border-box; }
-  body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); margin: 0; padding: 12px;
-    line-height: 1.5; font-size: 16px; transition: .2s;
-  }
-  header { background: linear-gradient(135deg, var(--primary), #154360); color: white; padding: 18px 16px; border-radius: var(--radius); margin-bottom: 14px; text-align: center; position: relative; }
-  header h1 { margin: 0 0 4px; font-size: 1.45rem; }
-  header p { margin: 0; opacity: .9; font-size: .95rem; }
-  .header-btns { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
-  .header-btns button { background: rgba(255,255,255,.18); border: none; color: white; padding: 7px 11px; border-radius: 10px; cursor: pointer; font-size: 15px; }
-
+  body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; line-height: 1.5; }
+  header { background: linear-gradient(135deg, var(--primary), #154360); color: white; padding: 18px; border-radius: var(--radius); text-align: center; margin-bottom: 14px; position: relative; }
+  header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+  .theme-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.2); border: none; color: white; padding: 6px 12px; border-radius: 10px; cursor: pointer; }
   .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-  .tabs button { flex: 1; min-width: 90px; padding: 12px 8px; border: none; background: var(--card); color: var(--text); border-radius: 12px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); font-size: 14.5px; }
+  .tabs button { flex: 1; min-width: 90px; padding: 12px; border: none; background: var(--card); border-radius: 12px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
   .tabs button.active { background: var(--accent); color: white; }
-
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  input[type="search"], select, button.action {
-    padding: 13px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 16px; background: var(--card); color: var(--text);
-  }
-  input[type="search"] { flex: 1; min-width: 200px; }
-  button.action { background: var(--accent); color: white; border: none; cursor: pointer; font-weight: 600; }
-
-  .stats { background: var(--card); padding: 12px 16px; border-radius: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
-
   .panel { display: none; }
   .panel.active { display: block; }
-
-  /* Improved food cards with prominent examples */
-  .food-grid { display: flex; flex-direction: column; gap: 12px; }
-  .food-card {
-    background: var(--card); border-radius: var(--radius); padding: 16px;
-    box-shadow: var(--shadow); border-left: 6px solid var(--accent);
-  }
+  .controls { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  input, select, button.action { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 16px; background: var(--card); color: var(--text); }
+  input { flex: 1; min-width: 180px; }
+  button.action { background: var(--accent); color: white; border: none; cursor: pointer; font-weight: 600; }
+  .food-card { background: var(--card); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); border-left: 6px solid var(--accent); }
   .food-card.green { border-left-color: var(--green); }
   .food-card.orange { border-left-color: var(--orange); }
   .food-card.red { border-left-color: var(--red); }
-  .food-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-  .food-check { width: 26px; height: 26px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
-  .food-title { font-weight: 700; font-size: 1.12rem; color: var(--primary); flex: 1; }
-  .badge { padding: 4px 10px; border-radius: 20px; font-size: .78rem; font-weight: 700; }
+  .food-title { font-weight: 700; font-size: 1.1rem; color: var(--primary); margin-bottom: 8px; }
+  .badge { padding: 3px 9px; border-radius: 20px; font-size: .75rem; font-weight: 700; margin-left: 8px; }
   .badge-green { background: #d5f5e3; color: #145a32; }
   .badge-orange { background: #fdebd0; color: #a04000; }
   .badge-red { background: #fadbd8; color: #922b21; }
-
-  .examples-label { font-weight: 600; margin-bottom: 6px; color: var(--primary); }
-  .examples-grid {
-    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
-  }
-  .example-chip {
-    background: var(--light); border: 1px solid var(--border); padding: 6px 11px;
-    border-radius: 20px; font-size: .92rem; line-height: 1.3;
-  }
-  .food-note { font-size: .9rem; color: var(--muted); margin-top: 4px; }
-
-  .meal-card, .recipe-card, .day-card {
-    background: var(--card); padding: 14px; border-radius: var(--radius); margin-bottom: 12px; box-shadow: var(--shadow);
-  }
-  .recipe-card h3, .day-card h3 { margin: 0 0 6px; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
-  .recipe-meta { font-size: .85rem; color: var(--muted); margin-bottom: 8px; }
-  .star { cursor: pointer; font-size: 1.4rem; user-select: none; }
-  .star.on { color: #f1c40f; }
-
-  .water { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 18px 0; }
-  .water-circle {
-    width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--accent);
-    display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; font-size: 1.15rem;
-    background: var(--card); transition: .15s;
-  }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .chip { background: #f8fafc; border: 1px solid var(--border); padding: 5px 10px; border-radius: 20px; font-size: .9rem; }
+  .note { color: var(--muted); font-size: .9rem; }
+  .card { background: var(--card); padding: 14px; border-radius: var(--radius); margin-bottom: 12px; box-shadow: var(--shadow); }
+  .water-circles { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+  .water-circle { width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; background: var(--card); }
   .water-circle.on { background: var(--accent); color: white; }
-
-  footer { text-align: center; font-size: .8rem; color: var(--muted); margin-top: 28px; padding: 10px; }
-
-  @media (max-width: 600px) {
-    body { padding: 8px; }
-    .example-chip { font-size: .88rem; padding: 5px 9px; }
-  }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-btns">
-    <button onclick="toggleFont()">A+</button>
-    <button onclick="toggleTheme()">🌙</button>
-  </div>
+  <button class="theme-btn" onclick="toggleTheme()">🌙</button>
   <h1>Dieta przy dnie moczanowej</h1>
-  <p>Interaktywny przewodnik na tablet</p>
+  <p>Przewodnik – dane z plików JSON</p>
 </header>
 
 <div class="tabs">
-  <button class="active" onclick="showTab('tabela')">Tabela</button>
+  <button class="active" onclick="showTab('produkty')">Produkty</button>
   <button onclick="showTab('sniadania')">Śniadania</button>
   <button onclick="showTab('przepisy')">Przepisy</button>
-  <button onclick="showTab('ulubione')">Ulubione</button>
-  <button onclick="showTab('woda')">Woda</button>
   <button onclick="showTab('dni')">Dni</button>
+  <button onclick="showTab('info')">Info</button>
 </div>
 
-<!-- TABELA -->
-<div id="tab-tabela" class="panel active">
+<div id="tab-produkty" class="panel active">
   <div class="controls">
-    <input type="search" id="search" placeholder="Szukaj produktu...">
+    <input type="search" id="search" placeholder="Szukaj...">
     <select id="filter">
-      <option value="all">Wszystkie kategorie</option>
+      <option value="all">Wszystkie</option>
       <option value="warzywa">Warzywa</option>
       <option value="owoce">Owoce</option>
       <option value="nabial">Nabiał</option>
@@ -126,36 +72,25 @@
       <option value="zboza">Zboża</option>
       <option value="straczki">Strączki</option>
       <option value="orzechy">Orzechy</option>
-      <option value="mieso">Mięso / ryby</option>
+      <option value="mieso">Mięso/ryby</option>
       <option value="unikac">Unikać</option>
     </select>
-    <button class="action" onclick="clearSelection()">Wyczyść zaznaczenia</button>
   </div>
-  <div class="stats">
-    <span>Zaznaczono: <b id="count">0</b></span>
-    <span style="color:var(--muted);font-size:.9rem;">Kliknij kartę lub checkbox</span>
-  </div>
-  <div class="food-grid" id="foodGrid"></div>
-  <div id="suggestionsBox" style="margin-top:16px; display:none;">
-    <h2 style="margin:0 0 10px; color:var(--primary); font-size:1.15rem;">Propozycje na podstawie zaznaczeń</h2>
-    <div id="suggestions"></div>
-  </div>
+  <div id="foodsList"></div>
 </div>
 
-<!-- ŚNIADANIA -->
 <div id="tab-sniadania" class="panel">
   <div class="controls">
-    <button class="action" onclick="randomBreakfast()">Co zjeść rano? (losuj)</button>
+    <button class="action" onclick="randomBreakfast()">Co zjeść rano?</button>
   </div>
-  <div id="randomBreakfastResult" style="margin-bottom:12px;"></div>
-  <div id="breakfastList"></div>
+  <div id="randomBreakfast"></div>
+  <div id="breakfastsList"></div>
 </div>
 
-<!-- PRZEPISY -->
 <div id="tab-przepisy" class="panel">
   <div class="controls">
     <select id="recipeType">
-      <option value="all">Wszystkie typy</option>
+      <option value="all">Wszystkie</option>
       <option value="Śniadanie">Śniadanie</option>
       <option value="Obiad">Obiad</option>
       <option value="Kolacja">Kolacja</option>
@@ -167,190 +102,75 @@
       <option value="15">Do 15 min</option>
       <option value="30">Do 30 min</option>
     </select>
-    <button class="action" onclick="randomRecipe()">Losuj przepis</button>
+    <button class="action" onclick="randomRecipe()">Losuj</button>
   </div>
-  <div id="randomRecipeResult" style="margin-bottom:12px;"></div>
+  <div id="randomRecipe"></div>
   <div id="recipesList"></div>
 </div>
 
-<!-- ULUBIONE -->
-<div id="tab-ulubione" class="panel">
-  <div id="favoritesList"><p style="padding:16px; color:var(--muted);">Tu pojawią się przepisy oznaczone gwiazdką.</p></div>
-</div>
-
-<!-- WODA -->
-<div id="tab-woda" class="panel">
-  <div style="background:var(--card); padding:20px; border-radius:var(--radius); text-align:center; box-shadow:var(--shadow);">
-    <h2 style="margin-top:0; color:var(--primary);">Ile wody dzisiaj?</h2>
-    <p>Cel: 8 szklanek (ok. 2–2,5 l). Kliknij kółko.</p>
-    <div class="water" id="waterCircles"></div>
-    <button class="action" onclick="resetWater()">Resetuj dzień</button>
-    <p id="waterCount" style="margin-top:14px; font-weight:600;"></p>
-  </div>
-</div>
-
-<!-- DNI -->
 <div id="tab-dni" class="panel">
   <div id="daysList"></div>
 </div>
 
-<footer>Działa offline. Ulubione i woda zapamiętywane tam, gdzie to możliwe.</footer>
+<div id="tab-info" class="panel">
+  <div id="infoContent"></div>
+  <div class="card" style="text-align:center;">
+    <h2 style="margin-top:0; color:var(--primary);">Woda dzisiaj</h2>
+    <div class="water-circles" id="waterCircles"></div>
+    <button class="action" onclick="resetWater()">Reset</button>
+    <p id="waterCount"></p>
+  </div>
+</div>
 
 <script>
-const foods = [
-  {id:1, cat:"warzywa", name:"Warzywa", examples:["marchew","ogórek","pomidor","cukinia","papryka","sałata","rukola","rzodkiewka","buraki","ziemniaki","bataty","dynia","brokuły","kalafior","kapusta biała","kapusta czerwona","cebula","czosnek","seler","szpinak","szparagi","jarmuż","bakłażan","cukinia","kalarepa","por"], note:"Podstawa diety. Puryny roślinne są bezpieczne. Cel: 500–600 g dziennie.", level:"green", levelText:"Bezpieczne"},
-  {id:2, cat:"owoce", name:"Owoce", examples:["jabłka","gruszki","truskawki","maliny","borówki","kiwi","banan","pomarańcze","mandarynki","grejpfrut","ananas","śliwki","brzoskwinie","winogrona","morele"], note:"Świeże lub mrożone. Wiśnie i czereśnie szczególnie polecane.", level:"green", levelText:"Bezpieczne"},
-  {id:3, cat:"owoce", name:"Wiśnie i czereśnie", examples:["wiśnie świeże","wiśnie mrożone","czereśnie"], note:"Najlepsze owoce przy dnie moczanowej – mogą pomagać przy napadach.", level:"green", levelText:"Bardzo polecane"},
-  {id:4, cat:"nabial", name:"Nabiał niskotłuszczowy", examples:["jogurt naturalny","kefir","maślanka","twaróg chudy","twaróg półtłusty","serek wiejski","mleko 1,5%","mleko 2%","mozzarella"], note:"Obniża kwas moczowy. Najlepsze źródło białka. 2 porcje dziennie.", level:"green", levelText:"Bardzo polecane"},
-  {id:5, cat:"jaja", name:"Jaja", examples:["jaja gotowane","omlet","jajecznica na oliwie","jaja na miękko","jaja przepiórcze"], note:"Bez ograniczeń. Doskonałe białko bez puryn.", level:"green", levelText:"Bez limitu"},
-  {id:6, cat:"zboza", name:"Zboża pełnoziarniste", examples:["płatki owsiane","kasza gryczana","kasza jaglana","kasza jęczmienna","ryż brązowy","makaron razowy","pieczywo razowe","pieczywo graham","pieczywo żytnie","komosa ryżowa"], note:"Podstawa posiłków. Wybieraj pełnoziarniste.", level:"green", levelText:"Bezpieczne"},
-  {id:7, cat:"straczki", name:"Strączki i tofu", examples:["ciecierzyca","soczewica czerwona","soczewica zielona","fasola","tofu","hummus"], note:"Umiarkowane porcje (~100 g). Dobre roślinne białko.", level:"orange", levelText:"Umiarkowanie"},
-  {id:8, cat:"orzechy", name:"Orzechy i pestki", examples:["migdały","orzechy włoskie","orzechy laskowe","pestki dyni","pestki słonecznika","siemię lniane"], note:"Garść dziennie. Zdrowe tłuszcze.", level:"green", levelText:"Bezpieczne"},
-  {id:11, cat:"mieso", name:"Mięso i ryby (okazjonalnie)", examples:["pierś z kurczaka","pierś z indyka","dorsz","sandacz","mintaj","flądra"], note:"Max 100–150 g, 3–4× w tygodniu. Gotowane lub pieczone, bez skóry.", level:"orange", levelText:"Ograniczać"},
-  {id:12, cat:"unikac", name:"Unikać całkowicie", examples:["podroby","wątroba","nerki","wywary mięsne","sardynki","śledzie","anchois","szproty","owoce morza","piwo","alkohol","słodzone napoje","drożdże"], note:"Najwięcej puryn lub inne mechanizmy podnoszące kwas moczowy.", level:"red", levelText:"Unikać"}
-];
+let foods = [], breakfasts = [], recipes = [], days = [], info = {};
+let water = JSON.parse(localStorage.getItem("water") || "[]");
 
-const breakfasts = [
-  "Owsianka na mleku/kefirze z wiśniami lub borówkami + orzechy",
-  "Jogurt naturalny z jabłkiem, kiwi i łyżką siemienia",
-  "Kanapki razowe z twarogiem, ogórkiem i szczypiorkiem",
-  "Omlet z 2 jaj z papryką i pomidorem",
-  "Kasza jaglana na mleku z jabłkiem i cynamonem",
-  "Jajka na miękko + pieczywo razowe + sałatka",
-  "Koktajl: kefir + banan + truskawki + chia",
-  "Płatki owsiane zalane kefirem wieczorem + owoce rano",
-  "Sałatka z rukoli, jajkiem i pomidorem",
-  "Twaróg z owocami i orzechami"
-];
-
-const recipes = [
-  {id:101, title:"Owsianka z wiśniami", time:5, type:"Śniadanie", ingredients:["płatki owsiane","mleko lub kefir","wiśnie/borówki","orzechy","cynamon"], steps:"Gotuj płatki 3-4 min, dodaj owoce i orzechy."},
-  {id:102, title:"Omlet z warzywami", time:8, type:"Śniadanie", ingredients:["2 jaja","papryka","pomidor","szczypiorek","oliwa"], steps:"Rozbij jaja z warzywami, smaż na małym ogniu."},
-  {id:103, title:"Kanapki z twarogiem", time:5, type:"Śniadanie", ingredients:["pieczywo razowe","twaróg","ogórek","szczypiorek","pomidor"], steps:"Posmaruj pieczywo twarogiem, dodaj warzywa."},
-  {id:104, title:"Jogurt z owocami", time:2, type:"Przekąska", ingredients:["jogurt naturalny","jabłko lub kiwi","migdały lub siemię"], steps:"Pokrój owoce, dodaj do jogurtu."},
-  {id:105, title:"Kasza jaglana na mleku", time:12, type:"Śniadanie", ingredients:["kasza jaglana","mleko","jabłko","cynamon"], steps:"Gotuj kaszę na mleku, dodaj jabłko i cynamon."},
-  {id:106, title:"Sałatka z rukolą i jajkiem", time:7, type:"Kolacja", ingredients:["rukola","jajko","pomidor","oliwa","pieczywo"], steps:"Zrób jajko na miękko, ułóż na rukoli z pomidorem."},
-  {id:107, title:"Kasza gryczana z pieczonymi warzywami", time:25, type:"Obiad", ingredients:["kasza gryczana","cukinia","papryka","marchew","oliwa"], steps:"Kasza według opakowania. Warzywa piecz 20 min."},
-  {id:108, title:"Tofu z warzywami", time:20, type:"Obiad", ingredients:["tofu","cukinia","papryka","brokuły","oliwa","zioła"], steps:"Piecz tofu z warzywami 18-20 min w 200°C."},
-  {id:109, title:"Koktajl kefir", time:3, type:"Przekąska", ingredients:["kefir","banan","truskawki","chia"], steps:"Wszystko zblenduj."},
-  {id:110, title:"Jajecznica z pomidorem", time:6, type:"Śniadanie", ingredients:["2 jaja","pomidor","szczypiorek","oliwa"], steps:"Smaż na oliwie, dodaj pomidora na końcu."},
-  {id:111, title:"Zupa krem z cukinii", time:20, type:"Obiad", ingredients:["cukinia","cebula","bulion warzywny","jogurt"], steps:"Gotuj warzywa, zblenduj, dodaj jogurt."},
-  {id:112, title:"Sałatka grecka light", time:8, type:"Kolacja", ingredients:["ogórek","pomidor","cebula","oliwki","twaróg lub feta light","oliwa"], steps:"Pokrój wszystko, wymieszaj z oliwą."},
-  {id:113, title:"Pieczona pierś z kurczaka + warzywa", time:28, type:"Obiad", ingredients:["pierś z kurczaka","warzywa","oliwa","zioła"], steps:"Piecz 25 min w 190°C z warzywami."},
-  {id:114, title:"Twaróg z rzodkiewką", time:4, type:"Kolacja", ingredients:["twaróg","rzodkiewka","szczypiorek","pieczywo"], steps:"Wymieszaj twaróg z warzywami, podaj na pieczywie."},
-  {id:115, title:"Owsianka na zimno", time:2, type:"Śniadanie", ingredients:["płatki owsiane","kefir","owoce","orzechy"], steps:"Zalej płatki kefirem wieczorem, rano dodaj owoce."},
-  {id:116, title:"Warzywa na parze + jajko", time:15, type:"Obiad", ingredients:["brokuły","marchew","cukinia","jajko"], steps:"Gotuj warzywa na parze, dodaj jajko sadzone lub gotowane."},
-  {id:117, title:"Hummus z warzywami", time:5, type:"Przekąska", ingredients:["ciecierzyca","oliwa","cytryna","ogórek","papryka"], steps:"Zblenduj ciecierzycę z oliwą i cytryną, podaj z warzywami."},
-  {id:118, title:"Ryż z tofu i warzywami", time:22, type:"Obiad", ingredients:["ryż brązowy","tofu","warzywa","oliwa"], steps:"Ugotuj ryż, podsmaż tofu i warzywa, wymieszaj."}
-];
-
-const dayVariants = [
-  {title:"Dzień z mięsem", meals:["Śniadanie: Owsianka z wiśniami","II: Jogurt z jabłkiem","Obiad: Kasza + warzywa + mała pierś z kurczaka","Podwieczorek: Kefir","Kolacja: Omlet z warzywami"]},
-  {title:"Dzień bezmięsny", meals:["Śniadanie: Kasza jaglana na mleku","II: Twaróg z warzywami","Obiad: Tofu pieczone + warzywa + kasza","Podwieczorek: Owoce + orzechy","Kolacja: Sałatka z jajkiem"]},
-  {title:"Bardzo szybki dzień", meals:["Śniadanie: Jogurt z owocami","II: Kanapki z twarogiem","Obiad: Jajka + warzywa na parze + pieczywo","Podwieczorek: Kefir","Kolacja: Twaróg z rzodkiewką"]},
-  {title:"Przy napadzie (łagodny)", meals:["Śniadanie: Owsianka na mleku + owoce","II: Jogurt naturalny","Obiad: Dużo warzyw + kasza (bez mięsa)","Podwieczorek: Kefir","Kolacja: Jajka + sałata + dużo wody"]}
-];
-
-const storage = {
-  get(key, def) { try { const v = localStorage.getItem(key); return v !== null ? JSON.parse(v) : def; } catch { return def; } },
-  set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
-};
-
-let selected = storage.get("goutSelected", []);
-let favorites = storage.get("goutFavorites", []);
-let water = storage.get("goutWater", []);
-
-function save() {
-  storage.set("goutSelected", selected);
-  storage.set("goutFavorites", favorites);
-  storage.set("goutWater", water);
+async function loadData() {
+  const [f, b, r, d, i] = await Promise.all([
+    fetch("data/foods.json").then(r => r.json()),
+    fetch("data/breakfasts.json").then(r => r.json()),
+    fetch("data/recipes.json").then(r => r.json()),
+    fetch("data/days.json").then(r => r.json()),
+    fetch("data/info.json").then(r => r.json())
+  ]);
+  foods = f; breakfasts = b; recipes = r; days = d; info = i;
+  renderAll();
 }
 
-function renderFoods(filter="all", query="") {
-  const grid = document.getElementById("foodGrid");
-  grid.innerHTML = "";
-  const q = query.toLowerCase().trim();
-  foods.forEach(item => {
-    if (filter !== "all" && item.cat !== filter) return;
+function renderAll() {
+  renderFoods();
+  renderBreakfasts();
+  renderRecipes();
+  renderDays();
+  renderInfo();
+  initWater();
+}
+
+function renderFoods() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const filter = document.getElementById("filter").value;
+  const list = foods.filter(item => {
+    if (filter !== "all" && item.cat !== filter) return false;
     const text = (item.name + item.examples.join(" ") + item.note).toLowerCase();
-    if (q && !text.includes(q)) return;
-    const checked = selected.includes(item.id) ? "checked" : "";
-    const chips = item.examples.map(ex => `<span class="example-chip">${ex}</span>`).join("");
-    const card = document.createElement("div");
-    card.className = `food-card ${item.level}`;
-    card.innerHTML = `
-      <div class="food-header">
-        <input type="checkbox" class="food-check" data-id="${item.id}" ${checked}>
-        <div class="food-title">${item.name}</div>
-        <span class="badge badge-${item.level}">${item.levelText}</span>
-      </div>
-      <div class="examples-label">Co możesz jeść:</div>
-      <div class="examples-grid">${chips}</div>
-      <div class="food-note">${item.note}</div>
-    `;
-    grid.appendChild(card);
+    return !q || text.includes(q);
   });
-
-  document.querySelectorAll(".food-check").forEach(cb => {
-    cb.addEventListener("change", () => {
-      const id = +cb.dataset.id;
-      if (cb.checked) { if (!selected.includes(id)) selected.push(id); }
-      else selected = selected.filter(x => x !== id);
-      save(); updateSuggestions();
-    });
-  });
-  document.querySelectorAll(".food-card").forEach(card => {
-    card.addEventListener("click", e => {
-      if (e.target.type === "checkbox") return;
-      const cb = card.querySelector(".food-check");
-      cb.checked = !cb.checked;
-      cb.dispatchEvent(new Event("change"));
-    });
-  });
-  updateSuggestions();
+  document.getElementById("foodsList").innerHTML = list.map(item => `
+    <div class="food-card ${item.level}">
+      <div class="food-title">${item.name} <span class="badge badge-${item.level}">${item.levelText}</span></div>
+      <div class="examples">${item.examples.map(e => `<span class="chip">${e}</span>`).join("")}</div>
+      <div class="note">${item.note}</div>
+    </div>
+  `).join("");
 }
 
-function updateSuggestions() {
-  const box = document.getElementById("suggestionsBox");
-  const div = document.getElementById("suggestions");
-  document.getElementById("count").textContent = selected.length;
-  if (!selected.length) { box.style.display = "none"; return; }
-  box.style.display = "block";
-  const sel = foods.filter(f => selected.includes(f.id));
-  let html = "";
-  if (sel.some(f=>f.cat==="zboza") && (sel.some(f=>f.cat==="nabial") || sel.some(f=>f.cat==="owoce")))
-    html += `<div class="meal-card"><strong>Śniadanie:</strong> Owsianka z wiśniami lub borówkami + orzechy</div>`;
-  if (sel.some(f=>f.cat==="nabial") && sel.some(f=>f.cat==="owoce"))
-    html += `<div class="meal-card"><strong>Szybkie:</strong> Jogurt naturalny z owocami</div>`;
-  if (sel.some(f=>f.cat==="jaja") && sel.some(f=>f.cat==="warzywa"))
-    html += `<div class="meal-card"><strong>Omlet / jajecznica</strong> z warzywami</div>`;
-  if (!html) html = `<div class="meal-card">Zaznacz więcej kategorii, aby zobaczyć propozycje.</div>`;
-  div.innerHTML = html;
-}
-
-function clearSelection() { selected = []; save(); renderFoods(document.getElementById("filter").value, document.getElementById("search").value); }
-
-function showTab(name) {
-  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
-  document.getElementById("tab-"+name).classList.add("active");
-  event.target.classList.add("active");
-  if (name === "ulubione") renderFavorites();
-  if (name === "przepisy") renderRecipes();
-}
-
-function toggleTheme() {
-  document.body.classList.toggle("dark");
-  storage.set("goutTheme", document.body.classList.contains("dark") ? "dark" : "light");
-}
-function toggleFont() {
-  document.body.classList.toggle("big-font");
-  storage.set("goutFont", document.body.classList.contains("big-font") ? "big" : "normal");
+function renderBreakfasts() {
+  document.getElementById("breakfastsList").innerHTML = breakfasts.map(b => `<div class="card">${b}</div>`).join("");
 }
 
 function randomBreakfast() {
-  const r = breakfasts[Math.floor(Math.random()*breakfasts.length)];
-  document.getElementById("randomBreakfastResult").innerHTML = `<div class="meal-card"><strong>Propozycja na dziś rano:</strong><br>${r}</div>`;
+  const r = breakfasts[Math.floor(Math.random() * breakfasts.length)];
+  document.getElementById("randomBreakfast").innerHTML = `<div class="card"><strong>Propozycja:</strong><br>${r}</div>`;
 }
 
 function renderRecipes() {
@@ -359,46 +179,45 @@ function renderRecipes() {
   let list = recipes;
   if (type !== "all") list = list.filter(r => r.type === type);
   if (time !== "all") list = list.filter(r => r.time <= +time);
-  document.getElementById("recipesList").innerHTML = list.map(renderRecipeCard).join("") || "<p style='padding:16px;color:var(--muted);'>Brak przepisów dla tych filtrów.</p>";
-  attachStars();
-}
-
-function renderRecipeCard(r) {
-  const star = favorites.includes(r.id) ? "★" : "☆";
-  const on = favorites.includes(r.id) ? "on" : "";
-  return `<div class="recipe-card">
-    <h3>${r.title} <span class="star ${on}" data-id="${r.id}">${star}</span></h3>
-    <div class="recipe-meta">${r.type} • ${r.time} min</div>
-    <strong>Składniki:</strong> ${r.ingredients.join(", ")}<br>
-    <strong>Jak zrobić:</strong> ${r.steps}
-  </div>`;
-}
-
-function attachStars() {
-  document.querySelectorAll(".star").forEach(s => {
-    s.onclick = () => {
-      const id = +s.dataset.id;
-      if (favorites.includes(id)) favorites = favorites.filter(x => x !== id);
-      else favorites.push(id);
-      save();
-      s.textContent = favorites.includes(id) ? "★" : "☆";
-      s.classList.toggle("on", favorites.includes(id));
-    };
-  });
+  document.getElementById("recipesList").innerHTML = list.map(r => `
+    <div class="card">
+      <strong>${r.title}</strong> <span style="color:var(--muted);">(${r.type} • ${r.time} min)</span><br>
+      <b>Składniki:</b> ${r.ingredients.join(", ")}<br>
+      <b>Jak zrobić:</b> ${r.steps}
+    </div>
+  `).join("") || "<p>Brak przepisów.</p>";
 }
 
 function randomRecipe() {
-  const r = recipes[Math.floor(Math.random()*recipes.length)];
-  document.getElementById("randomRecipeResult").innerHTML = renderRecipeCard(r);
-  attachStars();
+  const r = recipes[Math.floor(Math.random() * recipes.length)];
+  document.getElementById("randomRecipe").innerHTML = `
+    <div class="card">
+      <strong>${r.title}</strong> (${r.type} • ${r.time} min)<br>
+      <b>Składniki:</b> ${r.ingredients.join(", ")}<br>
+      <b>Jak zrobić:</b> ${r.steps}
+    </div>`;
 }
 
-function renderFavorites() {
-  const favs = recipes.filter(r => favorites.includes(r.id));
-  document.getElementById("favoritesList").innerHTML = favs.length
-    ? favs.map(renderRecipeCard).join("")
-    : "<p style='padding:16px;color:var(--muted);'>Jeszcze nie masz ulubionych. Oznacz gwiazdką przepisy w zakładce „Przepisy”.</p>";
-  attachStars();
+function renderDays() {
+  document.getElementById("daysList").innerHTML = days.map(d => `
+    <div class="card">
+      <strong>${d.title}</strong><br>
+      ${d.meals.map(m => `• ${m}`).join("<br>")}
+    </div>
+  `).join("");
+}
+
+function renderInfo() {
+  document.getElementById("infoContent").innerHTML = `
+    <div class="card">
+      <h2 style="margin-top:0; color:var(--primary);">${info.water.title}</h2>
+      <p>${info.water.text}</p>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0; color:var(--primary);">Ważne zasady</h2>
+      ${info.rules.map(r => `<div>• ${r}</div>`).join("")}
+    </div>
+  `;
 }
 
 function initWater() {
@@ -407,40 +226,38 @@ function initWater() {
   for (let i = 0; i < 8; i++) {
     const c = document.createElement("div");
     c.className = "water-circle" + (water.includes(i) ? " on" : "");
-    c.textContent = i+1;
+    c.textContent = i + 1;
     c.onclick = () => {
       if (water.includes(i)) water = water.filter(x => x !== i);
       else water.push(i);
-      save(); initWater();
+      localStorage.setItem("water", JSON.stringify(water));
+      initWater();
     };
     cont.appendChild(c);
   }
   document.getElementById("waterCount").textContent = `Wypite: ${water.length} / 8`;
 }
-function resetWater() { water = []; save(); initWater(); }
+function resetWater() { water = []; localStorage.setItem("water", "[]"); initWater(); }
 
-function initDays() {
-  document.getElementById("daysList").innerHTML = dayVariants.map(d => `
-    <div class="day-card">
-      <h3>${d.title}</h3>
-      ${d.meals.map(m => `<div>• ${m}</div>`).join("")}
-    </div>`).join("");
+function showTab(name) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  event.target.classList.add("active");
 }
 
-// Events
-document.getElementById("search").addEventListener("input", e => renderFoods(document.getElementById("filter").value, e.target.value));
-document.getElementById("filter").addEventListener("change", e => renderFoods(e.target.value, document.getElementById("search").value));
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+}
+
+document.getElementById("search").addEventListener("input", renderFoods);
+document.getElementById("filter").addEventListener("change", renderFoods);
 document.getElementById("recipeType").addEventListener("change", renderRecipes);
 document.getElementById("recipeTime").addEventListener("change", renderRecipes);
 
-// Init
-document.getElementById("breakfastList").innerHTML = breakfasts.map(b => `<div class="meal-card">${b}</div>`).join("");
-if (storage.get("goutTheme") === "dark") document.body.classList.add("dark");
-if (storage.get("goutFont") === "big") document.body.classList.add("big-font");
-renderFoods();
-initWater();
-initDays();
-renderRecipes();
+if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+loadData();
 </script>
 </body>
 </html>

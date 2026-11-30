@@ -1,0 +1,66 @@
+[
+  {
+    "id": 101,
+    "title": "Owsianka z wiśniami",
+    "time": 5,
+    "type": "Śniadanie",
+    "ingredients": ["płatki owsiane", "mleko lub kefir", "wiśnie/borówki", "orzechy", "cynamon"],
+    "steps": "Gotuj płatki 3-4 min, dodaj owoce i orzechy."
+  },
+  {
+    "id": 102,
+    "title": "Omlet z warzywami",
+    "time": 8,
+    "type": "Śniadanie",
+    "ingredients": ["2 jaja", "papryka", "pomidor", "szczypiorek", "oliwa"],
+    "steps": "Rozbij jaja z warzywami, smaż na małym ogniu."
+  },
+  {
+    "id": 103,
+    "title": "Kanapki z twarogiem",
+    "time": 5,
+    "type": "Śniadanie",
+    "ingredients": ["pieczywo razowe", "twaróg", "ogórek", "szczypiorek", "pomidor"],
+    "steps": "Posmaruj pieczywo twarogiem, dodaj warzywa."
+  },
+  {
+    "id": 104,
+    "title": "Jogurt z owocami",
+    "time": 2,
+    "type": "Przekąska",
+    "ingredients": ["jogurt naturalny", "jabłko lub kiwi", "migdały lub siemię"],
+    "steps": "Pokrój owoce, dodaj do jogurtu."
+  },
+  {
+    "id": 107,
+    "title": "Kasza gryczana z pieczonymi warzywami",
+    "time": 25,
+    "type": "Obiad",
+    "ingredients": ["kasza gryczana", "cukinia", "papryka", "marchew", "oliwa"],
+    "steps": "Kasza według opakowania. Warzywa piecz 20 min."
+  },
+  {
+    "id": 108,
+    "title": "Tofu z warzywami",
+    "time": 20,
+    "type": "Obiad",
+    "ingredients": ["tofu", "cukinia", "papryka", "brokuły", "oliwa", "zioła"],
+    "steps": "Piecz tofu z warzywami 18-20 min w 200°C."
+  },
+  {
+    "id": 113,
+    "title": "Pieczona pierś z kurczaka + warzywa",
+    "time": 28,
+    "type": "Obiad",
+    "ingredients": ["pierś z kurczaka", "warzywa", "oliwa", "zioła"],
+    "steps": "Piecz 25 min w 190°C z warzywami."
+  },
+  {
+    "id": 106,
+    "title": "Sałatka z rukolą i jajkiem",
+    "time": 7,
+    "type": "Kolacja",
+    "ingredients": ["rukola", "jajko", "pomidor", "oliwa", "pieczywo"],
+    "steps": "Zrób jajko na miękko, ułóż na rukoli z pomidorem."
+  }
+]

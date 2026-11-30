@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "cat": "warzywa",
+    "name": "Warzywa",
+    "examples": ["marchew", "ogórek", "pomidor", "cukinia", "papryka", "sałata", "rukola", "rzodkiewka", "buraki", "ziemniaki", "bataty", "dynia", "brokuły", "kalafior", "kapusta", "cebula", "czosnek", "seler", "szpinak", "szparagi", "jarmuż", "bakłażan"],
+    "note": "Podstawa diety. Puryny roślinne są bezpieczne. Cel: 500–600 g dziennie.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 2,
+    "cat": "owoce",
+    "name": "Owoce",
+    "examples": ["jabłka", "gruszki", "truskawki", "maliny", "borówki", "kiwi", "banan", "pomarańcze", "mandarynki", "grejpfrut", "ananas", "śliwki"],
+    "note": "Świeże lub mrożone. Wiśnie i czereśnie szczególnie polecane.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 3,
+    "cat": "owoce",
+    "name": "Wiśnie i czereśnie",
+    "examples": ["wiśnie świeże", "wiśnie mrożone", "czereśnie"],
+    "note": "Najlepsze owoce przy dnie moczanowej.",
+    "level": "green",
+    "levelText": "Bardzo polecane"
+  },
+  {
+    "id": 4,
+    "cat": "nabial",
+    "name": "Nabiał niskotłuszczowy",
+    "examples": ["jogurt naturalny", "kefir", "maślanka", "twaróg", "serek wiejski", "mleko 1,5-2%"],
+    "note": "Obniża kwas moczowy. Najlepsze źródło białka.",
+    "level": "green",
+    "levelText": "Bardzo polecane"
+  },
+  {
+    "id": 5,
+    "cat": "jaja",
+    "name": "Jaja",
+    "examples": ["jaja gotowane", "omlet", "jajecznica", "jaja na miękko"],
+    "note": "Bez ograniczeń. Doskonałe białko bez puryn.",
+    "level": "green",
+    "levelText": "Bez limitu"
+  },
+  {
+    "id": 6,
+    "cat": "zboza",
+    "name": "Zboża pełnoziarniste",
+    "examples": ["płatki owsiane", "kasza gryczana", "kasza jaglana", "ryż brązowy", "makaron razowy", "pieczywo razowe"],
+    "note": "Podstawa posiłków.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 7,
+    "cat": "straczki",
+    "name": "Strączki i tofu",
+    "examples": ["ciecierzyca", "soczewica", "fasola", "tofu", "hummus"],
+    "note": "Umiarkowane porcje (~100 g).",
+    "level": "orange",
+    "levelText": "Umiarkowanie"
+  },
+  {
+    "id": 8,
+    "cat": "orzechy",
+    "name": "Orzechy i pestki",
+    "examples": ["migdały", "orzechy włoskie", "pestki dyni", "siemię lniane"],
+    "note": "Garść dziennie.",
+    "level": "green",
+    "levelText": "Bezpieczne"
+  },
+  {
+    "id": 11,
+    "cat": "mieso",
+    "name": "Mięso i ryby",
+    "examples": ["pierś z kurczaka", "pierś z indyka", "dorsz", "sandacz", "mintaj"],
+    "note": "Max 100-150 g, 3-4x w tygodniu. Bez skóry.",
+    "level": "orange",
+    "levelText": "Ograniczać"
+  },
+  {
+    "id": 12,
+    "cat": "unikac",
+    "name": "Unikać",
+    "examples": ["podroby", "wątroba", "wywary mięsne", "sardynki", "śledzie", "anchois", "owoce morza", "piwo", "alkohol", "słodzone napoje"],
+    "note": "Najwięcej puryn.",
+    "level": "red",
+    "levelText": "Unikać"
+  }
+]
