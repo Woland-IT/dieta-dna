@@ -2,57 +2,223 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
 <title>Dieta przy dnie moczanowej</title>
 <style>
   :root {
-    --bg: #f0f4f8; --card: #fff; --primary: #1a5276; --accent: #2471a3;
-    --green: #1e8449; --orange: #d35400; --red: #c0392b;
-    --text: #2c3e50; --muted: #7f8c8d; --border: #e0e6ed;
-    --shadow: 0 4px 14px rgba(0,0,0,.06); --radius: 16px;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --primary: #0f766e;
+    --primary-dark: #0d5c56;
+    --accent: #14b8a6;
+    --green: #059669;
+    --orange: #d97706;
+    --red: #dc2626;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --radius: 16px;
+    --radius-sm: 12px;
   }
-  .dark { --bg:#12151a; --card:#1e232b; --primary:#5dade2; --accent:#3498db; --text:#ecf0f1; --muted:#aab7b8; --border:#2c333d; }
-  * { box-sizing: border-box; }
-  body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; line-height: 1.5; }
-  header { background: linear-gradient(135deg, var(--primary), #154360); color: white; padding: 18px; border-radius: var(--radius); text-align: center; margin-bottom: 14px; position: relative; }
-  header h1 { margin: 0 0 4px; font-size: 1.4rem; }
-  .theme-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.2); border: none; color: white; padding: 6px 12px; border-radius: 10px; cursor: pointer; }
-  .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-  .tabs button { flex: 1; min-width: 90px; padding: 12px; border: none; background: var(--card); border-radius: 12px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
-  .tabs button.active { background: var(--accent); color: white; }
+  .dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --primary: #5eead4;
+    --primary-dark: #2dd4bf;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 16px;
+    padding-bottom: 32px;
+  }
+  .container { max-width: 680px; margin: 0 auto; }
+
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 24px 20px;
+    border-radius: var(--radius);
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: var(--shadow);
+  }
+  header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+  header p { opacity: 0.9; font-size: 0.95rem; }
+  .theme-btn {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(255,255,255,0.2);
+    border: none; color: white;
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .theme-btn:hover { background: rgba(255,255,255,0.3); }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs button {
+    flex: 0 0 auto;
+    padding: 12px 18px;
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tabs button.active {
+    background: var(--primary);
+    color: white;
+  }
+  .tabs button:hover:not(.active) { transform: translateY(-1px); }
+
   .panel { display: none; }
-  .panel.active { display: block; }
-  .controls { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-  input, select, button.action { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 16px; background: var(--card); color: var(--text); }
-  input { flex: 1; min-width: 180px; }
-  button.action { background: var(--accent); color: white; border: none; cursor: pointer; font-weight: 600; }
-  .food-card { background: var(--card); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); border-left: 6px solid var(--accent); }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  input[type="search"], select, button.action {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    background: var(--card);
+    color: var(--text);
+    outline: none;
+  }
+  input[type="search"]:focus, select:focus { border-color: var(--primary); }
+  input[type="search"] { flex: 1; min-width: 200px; }
+  button.action {
+    background: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 14px 20px;
+  }
+  button.action:hover { background: var(--primary-dark); }
+
+  .food-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--primary);
+    transition: transform 0.1s;
+  }
+  .food-card:active { transform: scale(0.99); }
   .food-card.green { border-left-color: var(--green); }
   .food-card.orange { border-left-color: var(--orange); }
   .food-card.red { border-left-color: var(--red); }
-  .food-title { font-weight: 700; font-size: 1.1rem; color: var(--primary); margin-bottom: 8px; }
-  .badge { padding: 3px 9px; border-radius: 20px; font-size: .75rem; font-weight: 700; margin-left: 8px; }
-  .badge-green { background: #d5f5e3; color: #145a32; }
-  .badge-orange { background: #fdebd0; color: #a04000; }
-  .badge-red { background: #fadbd8; color: #922b21; }
-  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-  .chip { background: #f8fafc; border: 1px solid var(--border); padding: 5px 10px; border-radius: 20px; font-size: .9rem; }
-  .note { color: var(--muted); font-size: .9rem; }
-  .card { background: var(--card); padding: 14px; border-radius: var(--radius); margin-bottom: 12px; box-shadow: var(--shadow); }
-  .water-circles { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
-  .water-circle { width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; background: var(--card); }
-  .water-circle.on { background: var(--accent); color: white; }
+  .food-title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-orange { background: #fef3c7; color: #92400e; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .note { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+
+  .card {
+    background: var(--card);
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .card strong { color: var(--primary); }
+
+  .water-circles {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  .water-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: var(--card);
+    transition: all 0.15s;
+  }
+  .water-circle.on { background: var(--primary); color: white; border-color: var(--primary); }
+  .water-circle:hover { transform: scale(1.05); }
+
+  .random-result { margin-bottom: 16px; }
+
+  @media (max-width: 480px) {
+    body { padding: 12px; }
+    header { padding: 20px 16px; }
+    header h1 { font-size: 1.35rem; }
+  }
 </style>
 </head>
 <body>
+<div class="container">
 
 <header>
-  <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="Tryb ciemny">🌙</button>
   <h1>Dieta przy dnie moczanowej</h1>
-  <p>Przewodnik – dane z plików JSON</p>
+  <p>Praktyczny przewodnik</p>
 </header>
 
-<div class="tabs">
+<div class="tabs" role="tablist">
   <button class="active" onclick="showTab('produkty')">Produkty</button>
   <button onclick="showTab('sniadania')">Śniadania</button>
   <button onclick="showTab('przepisy')">Przepisy</button>
@@ -62,9 +228,9 @@
 
 <div id="tab-produkty" class="panel active">
   <div class="controls">
-    <input type="search" id="search" placeholder="Szukaj...">
+    <input type="search" id="search" placeholder="Szukaj produktu...">
     <select id="filter">
-      <option value="all">Wszystkie</option>
+      <option value="all">Wszystkie kategorie</option>
       <option value="warzywa">Warzywa</option>
       <option value="owoce">Owoce</option>
       <option value="nabial">Nabiał</option>
@@ -72,7 +238,7 @@
       <option value="zboza">Zboża</option>
       <option value="straczki">Strączki</option>
       <option value="orzechy">Orzechy</option>
-      <option value="mieso">Mięso/ryby</option>
+      <option value="mieso">Mięso / ryby</option>
       <option value="unikac">Unikać</option>
     </select>
   </div>
@@ -83,14 +249,14 @@
   <div class="controls">
     <button class="action" onclick="randomBreakfast()">Co zjeść rano?</button>
   </div>
-  <div id="randomBreakfast"></div>
+  <div id="randomBreakfast" class="random-result"></div>
   <div id="breakfastsList"></div>
 </div>
 
 <div id="tab-przepisy" class="panel">
   <div class="controls">
     <select id="recipeType">
-      <option value="all">Wszystkie</option>
+      <option value="all">Wszystkie typy</option>
       <option value="Śniadanie">Śniadanie</option>
       <option value="Obiad">Obiad</option>
       <option value="Kolacja">Kolacja</option>
@@ -102,9 +268,9 @@
       <option value="15">Do 15 min</option>
       <option value="30">Do 30 min</option>
     </select>
-    <button class="action" onclick="randomRecipe()">Losuj</button>
+    <button class="action" onclick="randomRecipe()">Losuj przepis</button>
   </div>
-  <div id="randomRecipe"></div>
+  <div id="randomRecipe" class="random-result"></div>
   <div id="recipesList"></div>
 </div>
 
@@ -115,11 +281,14 @@
 <div id="tab-info" class="panel">
   <div id="infoContent"></div>
   <div class="card" style="text-align:center;">
-    <h2 style="margin-top:0; color:var(--primary);">Woda dzisiaj</h2>
+    <h2 style="margin:0 0 8px; color:var(--primary); font-size:1.2rem;">Woda dzisiaj</h2>
+    <p style="color:var(--muted); margin-bottom:12px;">Cel: 8 szklanek</p>
     <div class="water-circles" id="waterCircles"></div>
-    <button class="action" onclick="resetWater()">Reset</button>
-    <p id="waterCount"></p>
+    <button class="action" onclick="resetWater()">Resetuj</button>
+    <p id="waterCount" style="margin-top:12px; font-weight:600;"></p>
   </div>
+</div>
+
 </div>
 
 <script>
@@ -127,15 +296,20 @@ let foods = [], breakfasts = [], recipes = [], days = [], info = {};
 let water = JSON.parse(localStorage.getItem("water") || "[]");
 
 async function loadData() {
-  const [f, b, r, d, i] = await Promise.all([
-    fetch("data/foods.json").then(r => r.json()),
-    fetch("data/breakfasts.json").then(r => r.json()),
-    fetch("data/recipes.json").then(r => r.json()),
-    fetch("data/days.json").then(r => r.json()),
-    fetch("data/info.json").then(r => r.json())
-  ]);
-  foods = f; breakfasts = b; recipes = r; days = d; info = i;
-  renderAll();
+  try {
+    const [f, b, r, d, i] = await Promise.all([
+      fetch("data/foods.json").then(r => r.json()),
+      fetch("data/breakfasts.json").then(r => r.json()),
+      fetch("data/recipes.json").then(r => r.json()),
+      fetch("data/days.json").then(r => r.json()),
+      fetch("data/info.json").then(r => r.json())
+    ]);
+    foods = f; breakfasts = b; recipes = r; days = d; info = i;
+    renderAll();
+  } catch (e) {
+    console.error(e);
+    document.body.innerHTML += '<p style="text-align:center;color:red;padding:20px;">Błąd ładowania danych.</p>';
+  }
 }
 
 function renderAll() {
@@ -161,7 +335,7 @@ function renderFoods() {
       <div class="examples">${item.examples.map(e => `<span class="chip">${e}</span>`).join("")}</div>
       <div class="note">${item.note}</div>
     </div>
-  `).join("");
+  `).join("") || '<p style="text-align:center;color:var(--muted);">Nic nie znaleziono.</p>';
 }
 
 function renderBreakfasts() {
@@ -170,7 +344,7 @@ function renderBreakfasts() {
 
 function randomBreakfast() {
   const r = breakfasts[Math.floor(Math.random() * breakfasts.length)];
-  document.getElementById("randomBreakfast").innerHTML = `<div class="card"><strong>Propozycja:</strong><br>${r}</div>`;
+  document.getElementById("randomBreakfast").innerHTML = `<div class="card"><strong>Propozycja na dziś:</strong><br>${r}</div>`;
 }
 
 function renderRecipes() {
@@ -181,18 +355,18 @@ function renderRecipes() {
   if (time !== "all") list = list.filter(r => r.time <= +time);
   document.getElementById("recipesList").innerHTML = list.map(r => `
     <div class="card">
-      <strong>${r.title}</strong> <span style="color:var(--muted);">(${r.type} • ${r.time} min)</span><br>
+      <strong>${r.title}</strong> <span style="color:var(--muted);font-size:0.9rem;">(${r.type} • ${r.time} min)</span><br>
       <b>Składniki:</b> ${r.ingredients.join(", ")}<br>
       <b>Jak zrobić:</b> ${r.steps}
     </div>
-  `).join("") || "<p>Brak przepisów.</p>";
+  `).join("") || '<p style="text-align:center;color:var(--muted);">Brak przepisów dla tych filtrów.</p>';
 }
 
 function randomRecipe() {
   const r = recipes[Math.floor(Math.random() * recipes.length)];
   document.getElementById("randomRecipe").innerHTML = `
     <div class="card">
-      <strong>${r.title}</strong> (${r.type} • ${r.time} min)<br>
+      <strong>${r.title}</strong> <span style="color:var(--muted);">(${r.type} • ${r.time} min)</span><br>
       <b>Składniki:</b> ${r.ingredients.join(", ")}<br>
       <b>Jak zrobić:</b> ${r.steps}
     </div>`;
@@ -201,8 +375,8 @@ function randomRecipe() {
 function renderDays() {
   document.getElementById("daysList").innerHTML = days.map(d => `
     <div class="card">
-      <strong>${d.title}</strong><br>
-      ${d.meals.map(m => `• ${m}`).join("<br>")}
+      <strong style="font-size:1.05rem;">${d.title}</strong><br>
+      ${d.meals.map(m => `<div style="margin-top:4px;">• ${m}</div>`).join("")}
     </div>
   `).join("");
 }
@@ -210,12 +384,12 @@ function renderDays() {
 function renderInfo() {
   document.getElementById("infoContent").innerHTML = `
     <div class="card">
-      <h2 style="margin-top:0; color:var(--primary);">${info.water.title}</h2>
+      <h2 style="margin:0 0 8px; color:var(--primary); font-size:1.2rem;">${info.water.title}</h2>
       <p>${info.water.text}</p>
     </div>
     <div class="card">
-      <h2 style="margin-top:0; color:var(--primary);">Ważne zasady</h2>
-      ${info.rules.map(r => `<div>• ${r}</div>`).join("")}
+      <h2 style="margin:0 0 8px; color:var(--primary); font-size:1.2rem;">Ważne zasady</h2>
+      ${info.rules.map(r => `<div style="margin:6px 0;">• ${r}</div>`).join("")}
     </div>
   `;
 }
