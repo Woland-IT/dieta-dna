@@ -1,92 +1,16 @@
 [
-  {
-    "id": 1,
-    "cat": "warzywa",
-    "name": "Warzywa",
-    "examples": ["marchew", "ogórek", "pomidor", "cukinia", "papryka", "sałata", "rukola", "rzodkiewka", "buraki", "ziemniaki", "bataty", "dynia", "brokuły", "kalafior", "kapusta", "cebula", "czosnek", "seler", "szpinak", "szparagi", "jarmuż", "bakłażan"],
-    "note": "Podstawa diety. Puryny roślinne są bezpieczne. Cel: 500–600 g dziennie.",
-    "level": "green",
-    "levelText": "Bezpieczne"
-  },
-  {
-    "id": 2,
-    "cat": "owoce",
-    "name": "Owoce",
-    "examples": ["jabłka", "gruszki", "truskawki", "maliny", "borówki", "kiwi", "banan", "pomarańcze", "mandarynki", "grejpfrut", "ananas", "śliwki"],
-    "note": "Świeże lub mrożone. Wiśnie i czereśnie szczególnie polecane.",
-    "level": "green",
-    "levelText": "Bezpieczne"
-  },
-  {
-    "id": 3,
-    "cat": "owoce",
-    "name": "Wiśnie i czereśnie",
-    "examples": ["wiśnie świeże", "wiśnie mrożone", "czereśnie"],
-    "note": "Najlepsze owoce przy dnie moczanowej.",
-    "level": "green",
-    "levelText": "Bardzo polecane"
-  },
-  {
-    "id": 4,
-    "cat": "nabial",
-    "name": "Nabiał niskotłuszczowy",
-    "examples": ["jogurt naturalny", "kefir", "maślanka", "twaróg", "serek wiejski", "mleko 1,5-2%"],
-    "note": "Obniża kwas moczowy. Najlepsze źródło białka.",
-    "level": "green",
-    "levelText": "Bardzo polecane"
-  },
-  {
-    "id": 5,
-    "cat": "jaja",
-    "name": "Jaja",
-    "examples": ["jaja gotowane", "omlet", "jajecznica", "jaja na miękko"],
-    "note": "Bez ograniczeń. Doskonałe białko bez puryn.",
-    "level": "green",
-    "levelText": "Bez limitu"
-  },
-  {
-    "id": 6,
-    "cat": "zboza",
-    "name": "Zboża pełnoziarniste",
-    "examples": ["płatki owsiane", "kasza gryczana", "kasza jaglana", "ryż brązowy", "makaron razowy", "pieczywo razowe"],
-    "note": "Podstawa posiłków.",
-    "level": "green",
-    "levelText": "Bezpieczne"
-  },
-  {
-    "id": 7,
-    "cat": "straczki",
-    "name": "Strączki i tofu",
-    "examples": ["ciecierzyca", "soczewica", "fasola", "tofu", "hummus"],
-    "note": "Umiarkowane porcje (~100 g).",
-    "level": "orange",
-    "levelText": "Umiarkowanie"
-  },
-  {
-    "id": 8,
-    "cat": "orzechy",
-    "name": "Orzechy i pestki",
-    "examples": ["migdały", "orzechy włoskie", "pestki dyni", "siemię lniane"],
-    "note": "Garść dziennie.",
-    "level": "green",
-    "levelText": "Bezpieczne"
-  },
-  {
-    "id": 11,
-    "cat": "mieso",
-    "name": "Mięso i ryby",
-    "examples": ["pierś z kurczaka", "pierś z indyka", "dorsz", "sandacz", "mintaj"],
-    "note": "Max 100-150 g, 3-4x w tygodniu. Bez skóry.",
-    "level": "orange",
-    "levelText": "Ograniczać"
-  },
-  {
-    "id": 12,
-    "cat": "unikac",
-    "name": "Unikać",
-    "examples": ["podroby", "wątroba", "wywary mięsne", "sardynki", "śledzie", "anchois", "owoce morza", "piwo", "alkohol", "słodzone napoje"],
-    "note": "Najwięcej puryn.",
-    "level": "red",
-    "levelText": "Unikać"
-  }
+  {"id":1,"cat":"warzywa","name":"Warzywa liściaste","examples":["sałata","rukola","szpinak","jarmuż","roszponka","cykoria"],"note":"Podstawa sałatek. Niskokaloryczne, dużo błonnika.","level":"green","levelText":"Bezpieczne"},
+  {"id":2,"cat":"warzywa","name":"Warzywa korzeniowe","examples":["marchew","buraki","seler","rzodkiewka","pasternak"],"note":"Dobre gotowane lub pieczone.","level":"green","levelText":"Bezpieczne"},
+  {"id":3,"cat":"warzywa","name":"Warzywa owocowe","examples":["pomidor","ogórek","papryka","cukinia","bakłażan","dynia"],"note":"Świetne na surowo i pieczone.","level":"green","levelText":"Bezpieczne"},
+  {"id":4,"cat":"warzywa","name":"Warzywa kapustne","examples":["brokuły","kalafior","kapusta biała","kapusta czerwona","brukselka"],"note":"Bogate w witaminy.","level":"green","levelText":"Bezpieczne"},
+  {"id":5,"cat":"warzywa","name":"Inne warzywa","examples":["cebula","czosnek","szparagi","ziemniaki","bataty","por"],"note":"Podstawa diety. Cel: 500–600 g warzyw dziennie.","level":"green","levelText":"Bezpieczne"},
+  {"id":6,"cat":"owoce","name":"Owoce jagodowe","examples":["truskawki","maliny","borówki","jagody","wiśnie","czereśnie"],"note":"Wiśnie i czereśnie szczególnie polecane przy dnie.","level":"green","levelText":"Bardzo polecane"},
+  {"id":7,"cat":"owoce","name":"Owoce inne","examples":["jabłka","gruszki","kiwi","banan","pomarańcze","mandarynki","grejpfrut","ananas","śliwki"],"note":"Świeże lub mrożone.","level":"green","levelText":"Bezpieczne"},
+  {"id":8,"cat":"nabial","name":"Nabiał niskotłuszczowy","examples":["jogurt naturalny","kefir","maślanka","twaróg chudy","twaróg półtłusty","serek wiejski","mleko 1,5-2%"],"note":"Obniża kwas moczowy. Najlepsze źródło białka.","level":"green","levelText":"Bardzo polecane"},
+  {"id":9,"cat":"jaja","name":"Jaja","examples":["jaja gotowane","omlet","jajecznica","jaja na miękko","jaja przepiórcze"],"note":"Bez ograniczeń. Doskonałe białko bez puryn.","level":"green","levelText":"Bez limitu"},
+  {"id":10,"cat":"zboza","name":"Zboża pełnoziarniste","examples":["płatki owsiane","kasza gryczana","kasza jaglana","kasza jęczmienna","ryż brązowy","makaron razowy","pieczywo razowe","pieczywo graham"],"note":"Podstawa posiłków.","level":"green","levelText":"Bezpieczne"},
+  {"id":11,"cat":"straczki","name":"Strączki i tofu","examples":["ciecierzyca","soczewica czerwona","soczewica zielona","fasola","tofu","hummus"],"note":"Umiarkowane porcje (~100 g).","level":"orange","levelText":"Umiarkowanie"},
+  {"id":12,"cat":"orzechy","name":"Orzechy i pestki","examples":["migdały","orzechy włoskie","orzechy laskowe","pestki dyni","pestki słonecznika","siemię lniane"],"note":"Garść dziennie.","level":"green","levelText":"Bezpieczne"},
+  {"id":13,"cat":"mieso","name":"Mięso i ryby","examples":["pierś z kurczaka","pierś z indyka","dorsz","sandacz","mintaj","flądra"],"note":"Max 100-150 g, 3-4x w tygodniu. Bez skóry.","level":"orange","levelText":"Ograniczać"},
+  {"id":14,"cat":"unikac","name":"Unikać całkowicie","examples":["podroby","wątroba","nerki","wywary mięsne","sardynki","śledzie","anchois","szproty","owoce morza","piwo","alkohol","słodzone napoje","drożdże"],"note":"Najwięcej puryn lub inne mechanizmy podnoszące kwas moczowy.","level":"red","levelText":"Unikać"}
 ]

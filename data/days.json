@@ -1,18 +1,9 @@
 [
-  {
-    "title": "Dzień z mięsem",
-    "meals": ["Śniadanie: Owsianka z wiśniami", "II: Jogurt z jabłkiem", "Obiad: Kasza + warzywa + mała pierś z kurczaka", "Podwieczorek: Kefir", "Kolacja: Omlet z warzywami"]
-  },
-  {
-    "title": "Dzień bezmięsny",
-    "meals": ["Śniadanie: Kasza jaglana na mleku", "II: Twaróg z warzywami", "Obiad: Tofu pieczone + warzywa + kasza", "Podwieczorek: Owoce + orzechy", "Kolacja: Sałatka z jajkiem"]
-  },
-  {
-    "title": "Bardzo szybki dzień",
-    "meals": ["Śniadanie: Jogurt z owocami", "II: Kanapki z twarogiem", "Obiad: Jajka + warzywa na parze", "Podwieczorek: Kefir", "Kolacja: Twaróg z rzodkiewką"]
-  },
-  {
-    "title": "Przy napadzie",
-    "meals": ["Śniadanie: Owsianka na mleku + owoce", "II: Jogurt naturalny", "Obiad: Dużo warzyw + kasza (bez mięsa)", "Podwieczorek: Kefir", "Kolacja: Jajka + sałata + dużo wody"]
-  }
+  {"day":"Poniedziałek","title":"Dzień z mięsem","meals":["Śniadanie: Owsianka z wiśniami","II: Jogurt z jabłkiem","Obiad: Kasza + warzywa + mała pierś z kurczaka","Podwieczorek: Kefir","Kolacja: Omlet z warzywami"]},
+  {"day":"Wtorek","title":"Dzień bezmięsny","meals":["Śniadanie: Kasza jaglana na mleku","II: Twaróg z warzywami","Obiad: Tofu pieczone + warzywa + kasza","Podwieczorek: Owoce + orzechy","Kolacja: Sałatka z jajkiem"]},
+  {"day":"Środa","title":"Bardzo szybki dzień","meals":["Śniadanie: Jogurt z owocami","II: Kanapki z twarogiem","Obiad: Jajka + warzywa na parze","Podwieczorek: Kefir","Kolacja: Twaróg z rzodkiewką"]},
+  {"day":"Czwartek","title":"Dzień z rybą","meals":["Śniadanie: Owsianka na zimno","II: Koktajl kefir","Obiad: Pieczony dorsz + warzywa + ryż","Podwieczorek: Jabłko + orzechy","Kolacja: Sałatka z rukolą"]},
+  {"day":"Piątek","title":"Dzień bezmięsny 2","meals":["Śniadanie: Omlet ze szpinakiem","II: Twaróg na słodko","Obiad: Sałatka z ciecierzycą + pieczywo","Podwieczorek: Borówki","Kolacja: Zupa krem z cukinii"]},
+  {"day":"Sobota","title":"Dzień z mięsem 2","meals":["Śniadanie: Jajka na miękko","II: Jogurt z owocami","Obiad: Pieczona pierś + bataty + sałata","Podwieczorek: Kefir","Kolacja: Kanapki z twarogiem"]},
+  {"day":"Niedziela","title":"Lekki dzień","meals":["Śniadanie: Owsianka z borówkami","II: Owoce","Obiad: Zupa jarzynowa + pieczywo","Podwieczorek: Twaróg","Kolacja: Sałatka grecka light"]}
 ]

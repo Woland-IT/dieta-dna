@@ -1,66 +1,30 @@
 [
-  {
-    "id": 101,
-    "title": "Owsianka z wiśniami",
-    "time": 5,
-    "type": "Śniadanie",
-    "ingredients": ["płatki owsiane", "mleko lub kefir", "wiśnie/borówki", "orzechy", "cynamon"],
-    "steps": "Gotuj płatki 3-4 min, dodaj owoce i orzechy."
-  },
-  {
-    "id": 102,
-    "title": "Omlet z warzywami",
-    "time": 8,
-    "type": "Śniadanie",
-    "ingredients": ["2 jaja", "papryka", "pomidor", "szczypiorek", "oliwa"],
-    "steps": "Rozbij jaja z warzywami, smaż na małym ogniu."
-  },
-  {
-    "id": 103,
-    "title": "Kanapki z twarogiem",
-    "time": 5,
-    "type": "Śniadanie",
-    "ingredients": ["pieczywo razowe", "twaróg", "ogórek", "szczypiorek", "pomidor"],
-    "steps": "Posmaruj pieczywo twarogiem, dodaj warzywa."
-  },
-  {
-    "id": 104,
-    "title": "Jogurt z owocami",
-    "time": 2,
-    "type": "Przekąska",
-    "ingredients": ["jogurt naturalny", "jabłko lub kiwi", "migdały lub siemię"],
-    "steps": "Pokrój owoce, dodaj do jogurtu."
-  },
-  {
-    "id": 107,
-    "title": "Kasza gryczana z pieczonymi warzywami",
-    "time": 25,
-    "type": "Obiad",
-    "ingredients": ["kasza gryczana", "cukinia", "papryka", "marchew", "oliwa"],
-    "steps": "Kasza według opakowania. Warzywa piecz 20 min."
-  },
-  {
-    "id": 108,
-    "title": "Tofu z warzywami",
-    "time": 20,
-    "type": "Obiad",
-    "ingredients": ["tofu", "cukinia", "papryka", "brokuły", "oliwa", "zioła"],
-    "steps": "Piecz tofu z warzywami 18-20 min w 200°C."
-  },
-  {
-    "id": 113,
-    "title": "Pieczona pierś z kurczaka + warzywa",
-    "time": 28,
-    "type": "Obiad",
-    "ingredients": ["pierś z kurczaka", "warzywa", "oliwa", "zioła"],
-    "steps": "Piecz 25 min w 190°C z warzywami."
-  },
-  {
-    "id": 106,
-    "title": "Sałatka z rukolą i jajkiem",
-    "time": 7,
-    "type": "Kolacja",
-    "ingredients": ["rukola", "jajko", "pomidor", "oliwa", "pieczywo"],
-    "steps": "Zrób jajko na miękko, ułóż na rukoli z pomidorem."
-  }
+  {"id":101,"title":"Owsianka z wiśniami","time":5,"type":"Śniadanie","ingredients":["płatki owsiane","mleko lub kefir","wiśnie/borówki","orzechy","cynamon"],"steps":"Gotuj płatki 3-4 min, dodaj owoce i orzechy."},
+  {"id":102,"title":"Omlet z warzywami","time":8,"type":"Śniadanie","ingredients":["2 jaja","papryka","pomidor","szczypiorek","oliwa"],"steps":"Rozbij jaja z warzywami, smaż na małym ogniu."},
+  {"id":103,"title":"Kanapki z twarogiem","time":5,"type":"Śniadanie","ingredients":["pieczywo razowe","twaróg","ogórek","szczypiorek","pomidor"],"steps":"Posmaruj pieczywo twarogiem, dodaj warzywa."},
+  {"id":104,"title":"Jogurt z owocami","time":2,"type":"Przekąska","ingredients":["jogurt naturalny","jabłko lub kiwi","migdały lub siemię"],"steps":"Pokrój owoce, dodaj do jogurtu."},
+  {"id":105,"title":"Kasza jaglana na mleku","time":12,"type":"Śniadanie","ingredients":["kasza jaglana","mleko","jabłko","cynamon"],"steps":"Gotuj kaszę na mleku, dodaj jabłko i cynamon."},
+  {"id":106,"title":"Sałatka z rukolą i jajkiem","time":7,"type":"Kolacja","ingredients":["rukola","jajko","pomidor","oliwa","pieczywo"],"steps":"Zrób jajko na miękko, ułóż na rukoli z pomidorem."},
+  {"id":107,"title":"Kasza gryczana z pieczonymi warzywami","time":25,"type":"Obiad","ingredients":["kasza gryczana","cukinia","papryka","marchew","oliwa"],"steps":"Kasza według opakowania. Warzywa piecz 20 min."},
+  {"id":108,"title":"Tofu z warzywami","time":20,"type":"Obiad","ingredients":["tofu","cukinia","papryka","brokuły","oliwa","zioła"],"steps":"Piecz tofu z warzywami 18-20 min w 200°C."},
+  {"id":109,"title":"Koktajl kefir","time":3,"type":"Przekąska","ingredients":["kefir","banan","truskawki","chia"],"steps":"Wszystko zblenduj."},
+  {"id":110,"title":"Jajecznica z pomidorem","time":6,"type":"Śniadanie","ingredients":["2 jaja","pomidor","szczypiorek","oliwa"],"steps":"Smaż na oliwie, dodaj pomidora na końcu."},
+  {"id":111,"title":"Zupa krem z cukinii","time":20,"type":"Obiad","ingredients":["cukinia","cebula","bulion warzywny","jogurt"],"steps":"Gotuj warzywa, zblenduj, dodaj jogurt."},
+  {"id":112,"title":"Sałatka grecka light","time":8,"type":"Kolacja","ingredients":["ogórek","pomidor","cebula","oliwki","twaróg","oliwa"],"steps":"Pokrój wszystko, wymieszaj z oliwą."},
+  {"id":113,"title":"Pieczona pierś z kurczaka + warzywa","time":28,"type":"Obiad","ingredients":["pierś z kurczaka","warzywa","oliwa","zioła"],"steps":"Piecz 25 min w 190°C z warzywami."},
+  {"id":114,"title":"Twaróg z rzodkiewką","time":4,"type":"Kolacja","ingredients":["twaróg","rzodkiewka","szczypiorek","pieczywo"],"steps":"Wymieszaj twaróg z warzywami, podaj na pieczywie."},
+  {"id":115,"title":"Owsianka na zimno","time":2,"type":"Śniadanie","ingredients":["płatki owsiane","kefir","owoce","orzechy"],"steps":"Zalej płatki kefirem wieczorem, rano dodaj owoce."},
+  {"id":116,"title":"Warzywa na parze + jajko","time":15,"type":"Obiad","ingredients":["brokuły","marchew","cukinia","jajko"],"steps":"Gotuj warzywa na parze, dodaj jajko sadzone lub gotowane."},
+  {"id":117,"title":"Hummus z warzywami","time":5,"type":"Przekąska","ingredients":["ciecierzyca","oliwa","cytryna","ogórek","papryka"],"steps":"Zblenduj ciecierzycę z oliwą i cytryną, podaj z warzywami."},
+  {"id":118,"title":"Ryż z tofu i warzywami","time":22,"type":"Obiad","ingredients":["ryż brązowy","tofu","warzywa","oliwa"],"steps":"Ugotuj ryż, podsmaż tofu i warzywa, wymieszaj."},
+  {"id":119,"title":"Jajka na miękko z sałatką","time":6,"type":"Śniadanie","ingredients":["jaja","ogórek","pomidor","rukola","pieczywo razowe"],"steps":"Ugotuj jajka na miękko, podaj z sałatką i pieczywem."},
+  {"id":120,"title":"Kasza jęczmienna z warzywami","time":30,"type":"Obiad","ingredients":["kasza jęczmienna","cukinia","marchew","cebula","oliwa"],"steps":"Gotuj kaszę. Podsmaż warzywa i wymieszaj."},
+  {"id":121,"title":"Sałatka z twarogiem i rukolą","time":5,"type":"Kolacja","ingredients":["twaróg","rukola","ogórek","pomidor","oliwa"],"steps":"Wymieszaj twaróg z warzywami, polej oliwą."},
+  {"id":122,"title":"Pieczone bataty z twarogiem","time":35,"type":"Obiad","ingredients":["bataty","twaróg","szczypiorek","oliwa"],"steps":"Piecz bataty 30 min. Podaj z twarogiem."},
+  {"id":123,"title":"Koktajl borówkowy","time":3,"type":"Przekąska","ingredients":["kefir","borówki","banan","siemię lniane"],"steps":"Zblenduj wszystko."},
+  {"id":124,"title":"Omlet ze szpinakiem","time":8,"type":"Śniadanie","ingredients":["2 jaja","szpinak","pomidor","oliwa"],"steps":"Rozbij jaja, dodaj szpinak, smaż na oliwie."},
+  {"id":125,"title":"Zupa jarzynowa","time":25,"type":"Obiad","ingredients":["marchew","seler","ziemniaki","cebula","koperek"],"steps":"Gotuj warzywa w wodzie, dopraw."},
+  {"id":126,"title":"Sałatka z ciecierzycą","time":10,"type":"Kolacja","ingredients":["ciecierzyca","ogórek","pomidor","rukola","oliwa"],"steps":"Wymieszaj wszystkie składniki."},
+  {"id":127,"title":"Twaróg na słodko","time":3,"type":"Śniadanie","ingredients":["twaróg","jabłko","cynamon","orzechy"],"steps":"Wymieszaj twaróg z jabłkiem i cynamonem."},
+  {"id":128,"title":"Pieczony dorsz z warzywami","time":25,"type":"Obiad","ingredients":["dorsz","cukinia","papryka","oliwa","cytryna"],"steps":"Piecz rybę z warzywami 20 min."}
 ]

@@ -4,225 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
 <title>Dieta przy dnie moczanowej</title>
 <style>
   :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --primary: #0f766e;
-    --primary-dark: #0d5c56;
-    --accent: #14b8a6;
-    --green: #059669;
-    --orange: #d97706;
-    --red: #dc2626;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
+    --bg: #f8fafc; --card: #ffffff; --primary: #0f766e; --primary-dark: #0d5c56;
+    --accent: #14b8a6; --green: #059669; --orange: #d97706; --red: #dc2626;
+    --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
     --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-    --radius: 16px;
-    --radius-sm: 12px;
+    --radius: 16px; --radius-sm: 12px;
   }
-  .dark {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --primary: #5eead4;
-    --primary-dark: #2dd4bf;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --border: #334155;
-    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
-  }
+  .dark { --bg:#0f172a; --card:#1e293b; --primary:#5eead4; --primary-dark:#2dd4bf; --text:#f1f5f9; --muted:#94a3b8; --border:#334155; --shadow:0 4px 6px -1px rgb(0 0 0 / 0.3); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    min-height: 100vh;
-    padding: 16px;
-    padding-bottom: 32px;
-  }
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; padding: 16px; padding-bottom: 32px; }
   .container { max-width: 680px; margin: 0 auto; }
-
-  header {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    color: white;
-    padding: 24px 20px;
-    border-radius: var(--radius);
-    text-align: center;
-    margin-bottom: 20px;
-    position: relative;
-    box-shadow: var(--shadow);
-  }
+  header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 24px 20px; border-radius: var(--radius); text-align: center; margin-bottom: 20px; position: relative; box-shadow: var(--shadow); }
   header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
   header p { opacity: 0.9; font-size: 0.95rem; }
-  .theme-btn {
-    position: absolute; top: 12px; right: 12px;
-    background: rgba(255,255,255,0.2);
-    border: none; color: white;
-    width: 40px; height: 40px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-size: 18px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .theme-btn:hover { background: rgba(255,255,255,0.3); }
-
-  .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .tabs button {
-    flex: 0 0 auto;
-    padding: 12px 18px;
-    border: none;
-    background: var(--card);
-    color: var(--text);
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-    white-space: nowrap;
-    transition: all 0.15s;
-  }
-  .tabs button.active {
-    background: var(--primary);
-    color: white;
-  }
-  .tabs button:hover:not(.active) { transform: translateY(-1px); }
-
+  .theme-btn { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.2); border: none; color: white; width: 40px; height: 40px; border-radius: 12px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 4px; }
+  .tabs button { flex: 0 0 auto; padding: 12px 18px; border: none; background: var(--card); color: var(--text); border-radius: 999px; font-weight: 600; font-size: 0.95rem; cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; }
+  .tabs button.active { background: var(--primary); color: white; }
   .panel { display: none; }
   .panel.active { display: block; animation: fadeIn 0.2s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-
-  .controls {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
-  input[type="search"], select, button.action {
-    padding: 14px 16px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    font-size: 16px;
-    background: var(--card);
-    color: var(--text);
-    outline: none;
-  }
-  input[type="search"]:focus, select:focus { border-color: var(--primary); }
+  .controls { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  input[type="search"], select, button.action { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 16px; background: var(--card); color: var(--text); outline: none; }
   input[type="search"] { flex: 1; min-width: 200px; }
-  button.action {
-    background: var(--primary);
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-weight: 600;
-    padding: 14px 20px;
-  }
-  button.action:hover { background: var(--primary-dark); }
-
-  .food-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 18px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
-    border-left: 5px solid var(--primary);
-    transition: transform 0.1s;
-  }
-  .food-card:active { transform: scale(0.99); }
+  button.action { background: var(--primary); color: white; border: none; cursor: pointer; font-weight: 600; }
+  .food-card { background: var(--card); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); border-left: 5px solid var(--primary); }
   .food-card.green { border-left-color: var(--green); }
   .food-card.orange { border-left-color: var(--orange); }
   .food-card.red { border-left-color: var(--red); }
-  .food-title {
-    font-weight: 700;
-    font-size: 1.15rem;
-    color: var(--primary);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .badge {
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
+  .food-title { font-weight: 700; font-size: 1.15rem; color: var(--primary); margin-bottom: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
   .badge-green { background: #d1fae5; color: #065f46; }
   .badge-orange { background: #fef3c7; color: #92400e; }
   .badge-red { background: #fee2e2; color: #991b1b; }
   .examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-  .chip {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    color: var(--text);
-  }
+  .chip { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; }
   .note { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
-
-  .card {
-    background: var(--card);
-    padding: 16px 18px;
-    border-radius: var(--radius);
-    margin-bottom: 12px;
-    box-shadow: var(--shadow);
-  }
+  .card { background: var(--card); padding: 16px 18px; border-radius: var(--radius); margin-bottom: 12px; box-shadow: var(--shadow); }
   .card strong { color: var(--primary); }
-
-  .water-circles {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin: 20px 0;
-  }
-  .water-circle {
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    border: 3px solid var(--primary);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 1.1rem;
-    background: var(--card);
-    transition: all 0.15s;
-  }
-  .water-circle.on { background: var(--primary); color: white; border-color: var(--primary); }
-  .water-circle:hover { transform: scale(1.05); }
-
-  .random-result { margin-bottom: 16px; }
-
-  @media (max-width: 480px) {
-    body { padding: 12px; }
-    header { padding: 20px 16px; }
-    header h1 { font-size: 1.35rem; }
-  }
+  .water-circles { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
+  .water-circle { width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--primary); display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; font-size: 1.1rem; background: var(--card); }
+  .water-circle.on { background: var(--primary); color: white; }
+  .have-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .have-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-size: 0.9rem; }
+  .have-chip.selected { background: var(--primary); color: white; border-color: var(--primary); }
+  .day-nav { display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; }
+  .day-nav button { flex: 0 0 auto; padding: 10px 14px; border-radius: 999px; border: none; background: var(--card); cursor: pointer; font-weight: 600; }
+  .day-nav button.active { background: var(--primary); color: white; }
 </style>
 </head>
 <body>
 <div class="container">
 
 <header>
-  <button class="theme-btn" onclick="toggleTheme()" aria-label="Tryb ciemny">🌙</button>
+  <button class="theme-btn" onclick="toggleTheme()">🌙</button>
   <h1>Dieta przy dnie moczanowej</h1>
   <p>Praktyczny przewodnik</p>
 </header>
 
-<div class="tabs" role="tablist">
+<div class="tabs">
   <button class="active" onclick="showTab('produkty')">Produkty</button>
   <button onclick="showTab('sniadania')">Śniadania</button>
   <button onclick="showTab('przepisy')">Przepisy</button>
-  <button onclick="showTab('dni')">Dni</button>
+  <button onclick="showTab('mam')">Co mam?</button>
+  <button onclick="showTab('dni')">Tydzień</button>
   <button onclick="showTab('info')">Info</button>
 </div>
 
@@ -230,7 +79,7 @@
   <div class="controls">
     <input type="search" id="search" placeholder="Szukaj produktu...">
     <select id="filter">
-      <option value="all">Wszystkie kategorie</option>
+      <option value="all">Wszystkie</option>
       <option value="warzywa">Warzywa</option>
       <option value="owoce">Owoce</option>
       <option value="nabial">Nabiał</option>
@@ -238,7 +87,7 @@
       <option value="zboza">Zboża</option>
       <option value="straczki">Strączki</option>
       <option value="orzechy">Orzechy</option>
-      <option value="mieso">Mięso / ryby</option>
+      <option value="mieso">Mięso/ryby</option>
       <option value="unikac">Unikać</option>
     </select>
   </div>
@@ -249,14 +98,15 @@
   <div class="controls">
     <button class="action" onclick="randomBreakfast()">Co zjeść rano?</button>
   </div>
-  <div id="randomBreakfast" class="random-result"></div>
+  <div id="randomBreakfast"></div>
   <div id="breakfastsList"></div>
 </div>
 
 <div id="tab-przepisy" class="panel">
   <div class="controls">
+    <input type="search" id="globalSearch" placeholder="Szukaj wszędzie...">
     <select id="recipeType">
-      <option value="all">Wszystkie typy</option>
+      <option value="all">Wszystkie</option>
       <option value="Śniadanie">Śniadanie</option>
       <option value="Obiad">Obiad</option>
       <option value="Kolacja">Kolacja</option>
@@ -268,21 +118,27 @@
       <option value="15">Do 15 min</option>
       <option value="30">Do 30 min</option>
     </select>
-    <button class="action" onclick="randomRecipe()">Losuj przepis</button>
+    <button class="action" onclick="randomRecipe()">Losuj</button>
   </div>
-  <div id="randomRecipe" class="random-result"></div>
+  <div id="randomRecipe"></div>
   <div id="recipesList"></div>
 </div>
 
+<div id="tab-mam" class="panel">
+  <p style="margin-bottom:12px; color:var(--muted);">Zaznacz co masz w domu – pokażę pasujące przepisy.</p>
+  <div class="have-grid" id="haveGrid"></div>
+  <div id="haveResults"></div>
+</div>
+
 <div id="tab-dni" class="panel">
-  <div id="daysList"></div>
+  <div class="day-nav" id="dayNav"></div>
+  <div id="dayContent"></div>
 </div>
 
 <div id="tab-info" class="panel">
   <div id="infoContent"></div>
   <div class="card" style="text-align:center;">
-    <h2 style="margin:0 0 8px; color:var(--primary); font-size:1.2rem;">Woda dzisiaj</h2>
-    <p style="color:var(--muted); margin-bottom:12px;">Cel: 8 szklanek</p>
+    <h2 style="margin:0 0 8px; color:var(--primary);">Woda dzisiaj</h2>
     <div class="water-circles" id="waterCircles"></div>
     <button class="action" onclick="resetWater()">Resetuj</button>
     <p id="waterCount" style="margin-top:12px; font-weight:600;"></p>
@@ -292,31 +148,29 @@
 </div>
 
 <script>
-let foods = [], breakfasts = [], recipes = [], days = [], info = {};
+let foods=[], breakfasts=[], recipes=[], days=[], info={};
 let water = JSON.parse(localStorage.getItem("water") || "[]");
+let haveSelected = JSON.parse(localStorage.getItem("haveSelected") || "[]");
+let currentDay = 0;
 
 async function loadData() {
-  try {
-    const [f, b, r, d, i] = await Promise.all([
-      fetch("data/foods.json").then(r => r.json()),
-      fetch("data/breakfasts.json").then(r => r.json()),
-      fetch("data/recipes.json").then(r => r.json()),
-      fetch("data/days.json").then(r => r.json()),
-      fetch("data/info.json").then(r => r.json())
-    ]);
-    foods = f; breakfasts = b; recipes = r; days = d; info = i;
-    renderAll();
-  } catch (e) {
-    console.error(e);
-    document.body.innerHTML += '<p style="text-align:center;color:red;padding:20px;">Błąd ładowania danych.</p>';
-  }
+  const [f,b,r,d,i] = await Promise.all([
+    fetch("data/foods.json").then(r=>r.json()),
+    fetch("data/breakfasts.json").then(r=>r.json()),
+    fetch("data/recipes.json").then(r=>r.json()),
+    fetch("data/days.json").then(r=>r.json()),
+    fetch("data/info.json").then(r=>r.json())
+  ]);
+  foods=f; breakfasts=b; recipes=r; days=d; info=i;
+  renderAll();
+  initHave();
+  initDays();
 }
 
 function renderAll() {
   renderFoods();
   renderBreakfasts();
   renderRecipes();
-  renderDays();
   renderInfo();
   initWater();
 }
@@ -343,66 +197,95 @@ function renderBreakfasts() {
 }
 
 function randomBreakfast() {
-  const r = breakfasts[Math.floor(Math.random() * breakfasts.length)];
-  document.getElementById("randomBreakfast").innerHTML = `<div class="card"><strong>Propozycja na dziś:</strong><br>${r}</div>`;
+  const r = breakfasts[Math.floor(Math.random()*breakfasts.length)];
+  document.getElementById("randomBreakfast").innerHTML = `<div class="card"><strong>Propozycja:</strong><br>${r}</div>`;
 }
 
 function renderRecipes() {
   const type = document.getElementById("recipeType").value;
   const time = document.getElementById("recipeTime").value;
+  const q = document.getElementById("globalSearch").value.toLowerCase();
   let list = recipes;
   if (type !== "all") list = list.filter(r => r.type === type);
   if (time !== "all") list = list.filter(r => r.time <= +time);
+  if (q) list = list.filter(r => (r.title + r.ingredients.join(" ") + r.steps).toLowerCase().includes(q));
   document.getElementById("recipesList").innerHTML = list.map(r => `
-    <div class="card">
-      <strong>${r.title}</strong> <span style="color:var(--muted);font-size:0.9rem;">(${r.type} • ${r.time} min)</span><br>
-      <b>Składniki:</b> ${r.ingredients.join(", ")}<br>
-      <b>Jak zrobić:</b> ${r.steps}
-    </div>
-  `).join("") || '<p style="text-align:center;color:var(--muted);">Brak przepisów dla tych filtrów.</p>';
-}
-
-function randomRecipe() {
-  const r = recipes[Math.floor(Math.random() * recipes.length)];
-  document.getElementById("randomRecipe").innerHTML = `
     <div class="card">
       <strong>${r.title}</strong> <span style="color:var(--muted);">(${r.type} • ${r.time} min)</span><br>
       <b>Składniki:</b> ${r.ingredients.join(", ")}<br>
       <b>Jak zrobić:</b> ${r.steps}
-    </div>`;
+    </div>
+  `).join("") || '<p style="text-align:center;color:var(--muted);">Brak wyników.</p>';
 }
 
-function renderDays() {
-  document.getElementById("daysList").innerHTML = days.map(d => `
-    <div class="card">
-      <strong style="font-size:1.05rem;">${d.title}</strong><br>
-      ${d.meals.map(m => `<div style="margin-top:4px;">• ${m}</div>`).join("")}
-    </div>
+function randomRecipe() {
+  const r = recipes[Math.floor(Math.random()*recipes.length)];
+  document.getElementById("randomRecipe").innerHTML = `<div class="card"><strong>${r.title}</strong> (${r.type} • ${r.time} min)<br><b>Składniki:</b> ${r.ingredients.join(", ")}<br><b>Jak zrobić:</b> ${r.steps}</div>`;
+}
+
+function initHave() {
+  const allExamples = [...new Set(foods.flatMap(f => f.examples))];
+  const grid = document.getElementById("haveGrid");
+  grid.innerHTML = allExamples.map(ex => `
+    <span class="have-chip ${haveSelected.includes(ex)?'selected':''}" data-item="${ex}">${ex}</span>
   `).join("");
+  grid.querySelectorAll(".have-chip").forEach(chip => {
+    chip.onclick = () => {
+      const item = chip.dataset.item;
+      if (haveSelected.includes(item)) haveSelected = haveSelected.filter(x => x !== item);
+      else haveSelected.push(item);
+      localStorage.setItem("haveSelected", JSON.stringify(haveSelected));
+      chip.classList.toggle("selected");
+      showHaveResults();
+    };
+  });
+  showHaveResults();
+}
+
+function showHaveResults() {
+  if (!haveSelected.length) {
+    document.getElementById("haveResults").innerHTML = '<p style="color:var(--muted);">Zaznacz produkty powyżej.</p>';
+    return;
+  }
+  const matching = recipes.filter(r => r.ingredients.some(ing => haveSelected.some(h => ing.toLowerCase().includes(h.toLowerCase()))));
+  document.getElementById("haveResults").innerHTML = matching.length
+    ? matching.map(r => `<div class="card"><strong>${r.title}</strong> (${r.type} • ${r.time} min)<br><b>Składniki:</b> ${r.ingredients.join(", ")}</div>`).join("")
+    : '<p>Brak pasujących przepisów. Zaznacz więcej produktów.</p>';
+}
+
+function initDays() {
+  const nav = document.getElementById("dayNav");
+  nav.innerHTML = days.map((d,i) => `<button class="${i===0?'active':''}" onclick="showDay(${i})">${d.day}</button>`).join("");
+  showDay(0);
+}
+
+function showDay(i) {
+  currentDay = i;
+  document.querySelectorAll("#dayNav button").forEach((b,idx) => b.classList.toggle("active", idx===i));
+  const d = days[i];
+  document.getElementById("dayContent").innerHTML = `
+    <div class="card">
+      <strong style="font-size:1.1rem;">${d.title}</strong><br>
+      ${d.meals.map(m => `<div style="margin-top:6px;">• ${m}</div>`).join("")}
+    </div>`;
 }
 
 function renderInfo() {
   document.getElementById("infoContent").innerHTML = `
-    <div class="card">
-      <h2 style="margin:0 0 8px; color:var(--primary); font-size:1.2rem;">${info.water.title}</h2>
-      <p>${info.water.text}</p>
-    </div>
-    <div class="card">
-      <h2 style="margin:0 0 8px; color:var(--primary); font-size:1.2rem;">Ważne zasady</h2>
-      ${info.rules.map(r => `<div style="margin:6px 0;">• ${r}</div>`).join("")}
-    </div>
+    <div class="card"><h2 style="margin:0 0 8px;color:var(--primary);">${info.water.title}</h2><p>${info.water.text}</p></div>
+    <div class="card"><h2 style="margin:0 0 8px;color:var(--primary);">Ważne zasady</h2>${info.rules.map(r=>`<div>• ${r}</div>`).join("")}</div>
   `;
 }
 
 function initWater() {
   const cont = document.getElementById("waterCircles");
   cont.innerHTML = "";
-  for (let i = 0; i < 8; i++) {
+  for (let i=0; i<8; i++) {
     const c = document.createElement("div");
-    c.className = "water-circle" + (water.includes(i) ? " on" : "");
-    c.textContent = i + 1;
+    c.className = "water-circle" + (water.includes(i)?" on":"");
+    c.textContent = i+1;
     c.onclick = () => {
-      if (water.includes(i)) water = water.filter(x => x !== i);
+      if (water.includes(i)) water = water.filter(x=>x!==i);
       else water.push(i);
       localStorage.setItem("water", JSON.stringify(water));
       initWater();
@@ -411,26 +294,28 @@ function initWater() {
   }
   document.getElementById("waterCount").textContent = `Wypite: ${water.length} / 8`;
 }
-function resetWater() { water = []; localStorage.setItem("water", "[]"); initWater(); }
+function resetWater() { water=[]; localStorage.setItem("water","[]"); initWater(); }
 
 function showTab(name) {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
-  document.getElementById("tab-" + name).classList.add("active");
+  document.getElementById("tab-"+name).classList.add("active");
   event.target.classList.add("active");
 }
 
 function toggleTheme() {
   document.body.classList.toggle("dark");
-  localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+  localStorage.setItem("theme", document.body.classList.contains("dark")?"dark":"light");
 }
 
 document.getElementById("search").addEventListener("input", renderFoods);
 document.getElementById("filter").addEventListener("change", renderFoods);
+document.getElementById("globalSearch").addEventListener("input", renderRecipes);
 document.getElementById("recipeType").addEventListener("change", renderRecipes);
 document.getElementById("recipeTime").addEventListener("change", renderRecipes);
 
-if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+if (localStorage.getItem("theme")==="dark") document.body.classList.add("dark");
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 loadData();
 </script>
 </body>
